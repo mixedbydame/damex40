@@ -1,2 +1,2 @@
-- [ ] Real party date (waiting on user)
+
 - [ ] Real venue names/addresses (waiting on user)

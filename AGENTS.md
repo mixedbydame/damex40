@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- RSVP table has no client policies; all reads/writes go through server functions in src/lib/rsvp.functions.ts using the admin client. Why: guests are anonymous and guest names must stay private.
+- Host view (`/?admin=true`) is gated by the HOST_PASSCODE secret checked server-side. Why: no host accounts needed.
+- Party name, date and venues live in src/lib/party.ts. Why: one place to edit invitation facts.
+- Public headcounts refresh by polling every 10s. Why: simpler than realtime for a small party.
