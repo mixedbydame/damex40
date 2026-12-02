@@ -36,3 +36,4 @@ use the editor.
 - Party name, date and venues live in src/lib/party.ts. Why: one place to edit invitation facts.
 - Public headcounts refresh by polling every 10s. Why: simpler than realtime for a small party.
 - Public index renders the beach asset directly in a fixed viewport with object-contain; the host search mode remains separate. Why: the entire picture stays visible without scrolling, cropping, or canvas distortion.
+- Beach hotspots live in src/components/beach/BeachHotspots.tsx inside a square box sized min(100dvh,100vw) so % positions match the image; opening uses motion layoutId shared-element transitions. Why: user wants every interactive item to expand from where it sits.

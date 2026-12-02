@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import beach from "@/assets/dame-hammock-corrected.png.asset.json";
 import { AdminView } from "@/components/expedition/AdminView";
+import { BeachHotspots } from "@/components/beach/BeachHotspots";
 
 export const Route = createFileRoute("/")({
   validateSearch: (s: Record<string, unknown>): { admin?: boolean } =>
@@ -24,13 +25,16 @@ function Index() {
 
   return (
     <main className="fixed inset-0 flex h-dvh w-full items-center justify-center overflow-hidden bg-ocean">
-      <img
-        src={beach.url}
-        alt="Dame relaxing in a hammock between palm trees on Playa Rincón, Dominican Republic"
-        fetchPriority="high"
-        className="block h-full w-full object-contain"
-        draggable={false}
-      />
+      <div className="relative aspect-square h-[min(100dvh,100vw)] w-[min(100dvh,100vw)]">
+        <img
+          src={beach.url}
+          alt="Dame relaxing in a hammock between palm trees on Playa Rincón, Dominican Republic"
+          fetchPriority="high"
+          className="block h-full w-full object-contain"
+          draggable={false}
+        />
+        <BeachHotspots />
+      </div>
     </main>
   );
 }
