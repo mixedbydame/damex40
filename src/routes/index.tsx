@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import phoneRoom from "@/assets/brooklyn-natural-phone.webp.asset.json";
-import tabletRoom from "@/assets/brooklyn-natural-tablet.webp.asset.json";
-import desktopRoom from "@/assets/brooklyn-natural-desktop.webp.asset.json";
+import { roomArtworkPaths } from "@/lib/room-artwork";
 import { AdminView } from "@/components/expedition/AdminView";
 import { BeachHotspots } from "@/components/beach/BeachHotspots";
 import { BeachMusic } from "@/components/beach/BeachMusic";
 import { GuestClock } from "@/components/expedition/GuestClock";
+
+const roomArtwork = roomArtworkPaths(import.meta.env.BASE_URL);
 
 export const Route = createFileRoute("/")({
   validateSearch: (s: Record<string, unknown>): { admin?: boolean } =>
@@ -31,11 +31,11 @@ function Index() {
     <main className="fixed inset-0 h-dvh w-full overflow-hidden bg-background">
       <div className="brooklyn-artwork">
         <picture>
-          <source media="(max-aspect-ratio: 13/20)" srcSet={phoneRoom.url} />
-          <source media="(min-aspect-ratio: 19/20)" srcSet={desktopRoom.url} />
-          <source media="(max-aspect-ratio: 13/10)" srcSet={tabletRoom.url} />
+          <source media="(max-aspect-ratio: 13/20)" srcSet={roomArtwork.phone} />
+          <source media="(min-aspect-ratio: 19/20)" srcSet={roomArtwork.desktop} />
+          <source media="(max-aspect-ratio: 13/10)" srcSet={roomArtwork.tablet} />
           <img
-          src={desktopRoom.url}
+          src={roomArtwork.desktop}
           alt="Dame wearing blue headphones, a navy shirt and olive running shorts, reclining on a light-blue couch in his Brooklyn apartment with a charging phone"
           fetchPriority="high"
           className="block h-full w-full"

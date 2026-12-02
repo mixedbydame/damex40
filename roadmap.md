@@ -14,4 +14,5 @@
 - [x] Preserve one identical master drawing and charging cable across phone/tablet/desktop outpaints.
 - [x] Replace generated calendar numbers with a single accurately positioned SVG print.
 - [x] Verify all screen sizes, transitions, clock and calendar dates.
+- [x] Include the three original room pictures in the repository and verify self-hosted loading across screen sizes.
 - [ ] Real venue names/addresses (waiting on user).
