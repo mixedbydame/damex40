@@ -35,3 +35,4 @@ use the editor.
 - Route map uses Google Maps JS (managed connector browser key, google.maps.Marker, no mapId). Why: user wanted a real satellite map; Google Earth cannot be embedded.
 - Party name, date and venues live in src/lib/party.ts. Why: one place to edit invitation facts.
 - Public headcounts refresh by polling every 10s. Why: simpler than realtime for a small party.
+- Opening scene (RoomScene.tsx) is a single illustration (Dame in a hammock on Playa Rincón) with % -positioned hotspots; old room layers (RoomLife/WindowView) are unused. Why: user chose the beach to replace the room.

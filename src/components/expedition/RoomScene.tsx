@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { WindowView } from "./WindowView";
-import { RoomBase, RoomLife } from "./RoomLife";
+import beach from "@/assets/dame_hammock_playa_rincon.png.asset.json";
 
 type Spot = { id: string; label: string; x: number; y: number; w: number; h: number; action: () => void };
 
@@ -24,25 +23,21 @@ export function RoomScene({ onGo, onRsvp }: { onGo: (id: "itinerary" | "map" | "
   const [note, setNote] = useState<string | null>(null);
   const countdown = useCountdown();
   const spots: Spot[] = [
-    { id: "clock", label: "Wall clock — countdown", x: 39, y: 4, w: 16, h: 17, action: () => setNote(countdown || "Counting down…") },
-    { id: "window", label: "Window", x: 4, y: 2, w: 27, h: 22, action: () => setNote("40 years of adventures, one horizon left to chase.") },
-    { id: "calendar", label: "Calendar — see the itinerary", x: 58, y: 17, w: 13, h: 15, action: () => onGo("itinerary") },
-    { id: "worldmap", label: "World map — open the route", x: 76, y: 17, w: 20, h: 14, action: () => onGo("map") },
-    { id: "phone", label: "Phone — lock in your RSVP", x: 35, y: 34, w: 6, h: 7, action: onRsvp },
-    { id: "balloons", label: "Balloons — crew stats", x: 86, y: 29, w: 14, h: 52, action: () => onGo("stats") },
-    { id: "treasure", label: "Treasure map — open the route", x: 9, y: 82, w: 34, h: 16, action: () => onGo("map") },
-    { id: "compass", label: "Compass", x: 43, y: 85, w: 9, h: 9, action: () => setNote("Bearing set: due north to Dame's 40th.") },
+    { id: "sign", label: "Beach sign — see the itinerary", x: 81, y: 13, w: 18, h: 10, action: () => onGo("itinerary") },
+    { id: "worldmap", label: "World map — open the route", x: 83, y: 23, w: 16, h: 13, action: () => onGo("map") },
+    { id: "sea", label: "Playa Rincón", x: 42, y: 29, w: 36, h: 14, action: () => setNote("Playa Rincón, Dominican Republic — 40 years of adventures, one horizon left to chase.") },
+    { id: "phone", label: "Phone — lock in your RSVP", x: 35, y: 40, w: 5, h: 6, action: onRsvp },
+    { id: "balloons", label: "Balloons — crew stats", x: 85, y: 37, w: 14, h: 21, action: () => onGo("stats") },
+    { id: "castle", label: "Sandcastle — countdown", x: 81, y: 66, w: 18, h: 17, action: () => setNote(countdown || "Counting down…") },
+    { id: "treasure", label: "Treasure map — open the route", x: 10, y: 77, w: 34, h: 16, action: () => onGo("map") },
+    { id: "compass", label: "Compass", x: 44, y: 81, w: 8, h: 9, action: () => setNote("Bearing set: due north to Dame's 40th.") },
   ];
 
   return (
-    <section aria-label="Dame's living room — click things to explore" className="mx-auto max-w-7xl px-4 sm:px-8">
+    <section aria-label="Dame on Playa Rincón — click things to explore" className="mx-auto max-w-7xl px-4 sm:px-8">
       <div className="tactile relative mx-auto aspect-square w-full max-w-3xl overflow-hidden bg-card">
-        <div className="absolute" style={{ left: "2.5%", top: 0, width: "30%", height: "69.5%" }}>
-          <WindowView />
-        </div>
-        <RoomBase />
-        <RoomLife />
-        <ClockHands />
+        <img src={beach.url} alt="Illustration of Dame relaxing in a hammock between palm trees on Playa Rincón, Dominican Republic" fetchPriority="high" className="relative h-full w-full object-cover" />
+        <SeaShimmer />
         <PhoneGlow />
         {spots.map((s) => (
           <button
@@ -79,35 +74,18 @@ export function RoomScene({ onGo, onRsvp }: { onGo: (id: "itinerary" | "map" | "
           )}
         </AnimatePresence>
       </div>
-      <p className="mt-2 text-center font-mono text-xs text-muted-foreground">Tap the glowing dots to explore the room</p>
+      <p className="mt-2 text-center font-mono text-xs text-muted-foreground">Tap the glowing dots to explore the beach</p>
     </section>
   );
 }
 
-function ClockHands() {
-  const [t, setT] = useState<Date | null>(null);
-  useEffect(() => {
-    setT(new Date());
-    const i = setInterval(() => setT(new Date()), 1000);
-    return () => clearInterval(i);
-  }, []);
-  if (!t) return null;
-  const s = t.getSeconds();
-  const m = t.getMinutes() + s / 60;
-  const h = (t.getHours() % 12) + m / 60;
+// Sunlight glinting on the sea: soft bright bands drifting slowly across the water.
+function SeaShimmer() {
   return (
-    <svg
-      viewBox="-100 -100 200 200"
-      className="pointer-events-none absolute"
-      style={{ left: "40.3%", top: "6.2%", width: "13%", height: "13%" }}
-      aria-label={`Clock showing ${t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`}
-      role="img"
-    >
-      <line y2="-42" transform={`rotate(${h * 30})`} stroke="var(--ink)" strokeWidth="7" strokeLinecap="round" />
-      <line y2="-64" transform={`rotate(${m * 6})`} stroke="var(--ink)" strokeWidth="4.5" strokeLinecap="round" />
-      <line y1="12" y2="-70" transform={`rotate(${s * 6})`} stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" />
-      <circle r="6" fill="var(--ink)" />
-    </svg>
+    <div className="pointer-events-none absolute overflow-hidden mix-blend-screen" style={{ left: "3%", top: "30%", width: "80%", height: "20%", maskImage: "linear-gradient(180deg, transparent, black 30%, black 70%, transparent)" }} aria-hidden>
+      <div className="sea-glint absolute inset-y-0 -left-1/2 w-[200%]" />
+      <div className="sea-glint sea-glint-slow absolute inset-y-0 -left-1/2 w-[200%]" />
+    </div>
   );
 }
 
@@ -141,12 +119,12 @@ function PhoneGlow() {
       <div
         className="absolute mix-blend-screen"
         style={{
-          left: "18%", top: "24%", width: "26%", height: "22%",
+          left: "22%", top: "32%", width: "24%", height: "22%",
           background: "radial-gradient(closest-side at 65% 55%, oklch(0.85 0.06 230 / 0.5), oklch(0.85 0.06 230 / 0.12) 55%, oklch(0.85 0.06 230 / 0) 100%)",
           filter: "blur(6px)",
         }}
       />
-      <div className="absolute mix-blend-screen" style={{ left: "35.6%", top: "35.2%", width: "4.2%", height: "1%", background: "oklch(0.9 0.05 230 / 0.8)", filter: "blur(2px)", transform: "rotate(6deg)" }} />
+      <div className="absolute mix-blend-screen" style={{ left: "35.8%", top: "42%", width: "2.8%", height: "1%", background: "oklch(0.9 0.05 230 / 0.8)", filter: "blur(2px)", transform: "rotate(6deg)" }} />
     </div>
   );
 }
