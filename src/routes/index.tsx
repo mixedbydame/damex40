@@ -4,6 +4,7 @@ import { AdminView } from "@/components/expedition/AdminView";
 import { BeachHotspots } from "@/components/beach/BeachHotspots";
 import { BeachMusic } from "@/components/beach/BeachMusic";
 import { GuestClock } from "@/components/expedition/GuestClock";
+import { RoomAtmosphere } from "@/components/expedition/RoomAtmosphere";
 
 const roomArtwork = roomArtworkPaths(import.meta.env.BASE_URL);
 
@@ -43,18 +44,7 @@ function Index() {
         />
         </picture>
         <div className="brooklyn-scene">
-          <svg className="room-phone-glow" viewBox="0 0 1104 1472" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <radialGradient id="phone-soft-light">
-                <stop offset="0" className="phone-light-center" />
-                <stop offset="1" className="phone-light-edge" />
-              </radialGradient>
-            </defs>
-            <g className="phone-light-breathe">
-              <ellipse className="phone-screen-spot" cx="380" cy="480" rx="43" ry="48" fill="url(#phone-soft-light)" />
-              <ellipse className="phone-face-spill" cx="291" cy="450" rx="32" ry="40" fill="url(#phone-soft-light)" />
-            </g>
-          </svg>
+          <RoomAtmosphere />
           <GuestClock />
           <BeachHotspots scene="room" />
         </div>

@@ -303,29 +303,134 @@
 }
 @media (prefers-reduced-motion:reduce) { .wave,.water-gleam { animation:none; } }
 
-/* Each room composition has measured clock, calendar and phone coordinates. */
-:root { --phone-screen-light:oklch(0.94 0.035 220); }
-.room-phone-glow { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; mix-blend-mode:screen; }
+/* Independent, overlay-only room atmosphere. The source pictures remain untouched. */
+:root {
+  --phone-screen-light:oklch(0.94 0.035 220);
+  --room-sunlight:oklch(0.96 0.07 92 / .38);
+  --room-window-glint:oklch(0.98 0.035 95 / .48);
+  --room-window-glint-soft:oklch(0.98 0.035 95 / .08);
+  --room-window-glint-faint:oklch(0.98 0.035 95 / .06);
+  --room-steam:oklch(0.96 0.012 85 / .7);
+}
+.room-sun-wash {
+  --sunbeam-shape:polygon(35% 18%,59% 18%,51% 63%,24% 63%);
+  position:absolute;
+  inset:-2%;
+  pointer-events:none;
+  clip-path:var(--sunbeam-shape);
+  background:linear-gradient(145deg,transparent 8%,var(--room-sunlight) 46%,transparent 82%);
+  mix-blend-mode:soft-light;
+  transform-origin:42% 18%;
+  animation:room-sun-drift 23s ease-in-out infinite;
+}
+.room-window-light {
+  --window-clip:polygon(3% 8%,98% 0,100% 91%,0 100%);
+  position:absolute;
+  left:34.4%;
+  top:7.6%;
+  width:23.8%;
+  height:14.4%;
+  overflow:hidden;
+  clip-path:var(--window-clip);
+  pointer-events:none;
+  mix-blend-mode:screen;
+}
+.room-window-glint {
+  position:absolute;
+  inset:-50% -75%;
+  background:linear-gradient(105deg,transparent 39%,var(--room-window-glint-faint) 44%,var(--room-window-glint) 50%,var(--room-window-glint-soft) 56%,transparent 62%);
+  filter:blur(1px);
+  opacity:0;
+  animation:room-window-pass 19s ease-in-out infinite;
+}
+.room-window-glint-secondary { animation-duration:31s; animation-delay:-17s; }
+.room-phone-glow {
+  --glow-x:41.4%;
+  --glow-y:38.7%;
+  --face-x:35.8%;
+  --face-y:34.3%;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  mix-blend-mode:screen;
+  object-fit:fill;
+}
 .phone-light-center { stop-color:var(--phone-screen-light); stop-opacity:.32; }
 .phone-light-edge { stop-color:var(--phone-screen-light); stop-opacity:0; }
-.phone-face-spill { opacity:.32; }
-.phone-light-breathe { opacity:.3; animation:phone-screen-drift 19s ease-in-out infinite; }
-@keyframes phone-screen-drift {
-  0%,100% { opacity:.3; }
-  16% { opacity:.47; }
-  29% { opacity:.35; }
-  48% { opacity:.56; }
-  63% { opacity:.4; }
-  82% { opacity:.5; }
+.phone-screen-spot { cx:var(--glow-x); cy:var(--glow-y); }
+.phone-face-spill { cx:var(--face-x); cy:var(--face-y); opacity:.62; }
+.phone-light-breathe { opacity:.08; animation:phone-screen-drift 31s ease-in-out infinite; }
+.coffee-steam {
+  position:absolute;
+  left:31.45%;
+  top:54.8%;
+  width:3.8%;
+  height:8%;
+  transform:translate(-50%,-100%);
+  pointer-events:none;
+  mix-blend-mode:screen;
 }
-@media (prefers-reduced-motion:reduce) { .phone-light-breathe { animation:none; opacity:.35; } }
+.coffee-steam svg { display:block; width:100%; height:100%; overflow:visible; }
+.steam-wisp {
+  fill:none;
+  stroke:var(--room-steam);
+  stroke-width:2.2;
+  stroke-linecap:round;
+  filter:blur(.45px);
+  opacity:0;
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+  animation:coffee-steam-rise 7.3s ease-in-out infinite;
+}
+.steam-wisp-two { animation-duration:8.9s; animation-delay:-3.7s; }
+.steam-wisp-three { animation-duration:6.7s; animation-delay:-5.1s; }
+@keyframes room-sun-drift {
+  0%,100% { opacity:.18; transform:translate3d(-.35%,0,0); }
+  38% { opacity:.42; transform:translate3d(.35%,.2%,0); }
+  67% { opacity:.26; transform:translate3d(.65%,-.1%,0); }
+  84% { opacity:.36; transform:translate3d(0,.25%,0); }
+}
+@keyframes room-window-pass {
+  0%,16%,100% { opacity:0; transform:translate3d(-28%,0,0) skewX(-10deg); }
+  31% { opacity:.18; }
+  48% { opacity:.52; }
+  68% { opacity:.12; }
+  82% { opacity:0; transform:translate3d(28%,0,0) skewX(-10deg); }
+}
+@keyframes phone-screen-drift {
+  0%,8%,48%,100% { opacity:.07; }
+  14% { opacity:.12; }
+  19% { opacity:.38; }
+  24% { opacity:.2; }
+  30% { opacity:.43; }
+  38% { opacity:.1; }
+  59% { opacity:.08; }
+  66% { opacity:.32; }
+  71% { opacity:.17; }
+  77% { opacity:.36; }
+  88% { opacity:.08; }
+}
+@keyframes coffee-steam-rise {
+  0% { opacity:0; transform:translate3d(0,9%,0) scale(.9); }
+  22% { opacity:.2; }
+  54% { opacity:.3; transform:translate3d(5%,-2%,0) scale(1); }
+  78% { opacity:.14; }
+  100% { opacity:0; transform:translate3d(-4%,-14%,0) scale(1.08); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .room-sun-wash,.room-window-glint,.phone-light-breathe,.steam-wisp { animation:none; }
+  .room-sun-wash { opacity:.24; transform:none; }
+  .room-window-glint { opacity:.12; transform:none; }
+  .room-window-glint-secondary { opacity:0; }
+  .phone-light-breathe { opacity:.2; }
+  .steam-wisp { opacity:.12; transform:none; }
+  .steam-wisp-two,.steam-wisp-three { opacity:0; }
+}
 .brooklyn-artwork { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:max(100vw,177.777778dvh); height:max(100dvh,56.25vw); }
 .brooklyn-scene { position:absolute; inset:0; width:100%; height:100%; }
 .guest-clock { position:absolute; left:24.8%; top:8.7%; width:6.5%; height:13.2%; overflow:hidden; pointer-events:none; }
-.room-phone-glow { --glow-x:41.4%; --glow-y:38.7%; }
-.phone-screen-spot { cx:var(--glow-x); cy:var(--glow-y); }
-.phone-face-spill { cx:calc(var(--glow-x) - 5%); cy:calc(var(--glow-y) - 3%); }
-.room-phone-glow { object-fit:fill; }
 .clock-tick { stroke:var(--wood); stroke-width:.65; }
 .clock-number { fill:var(--ink); font:8px Georgia,serif; }
 .clock-hour,.clock-minute { stroke:var(--ink); stroke-linecap:round; fill:none; }
@@ -350,7 +455,10 @@
   .brooklyn-scene { left:0; top:0; width:100%; height:100%; }
   .guest-clock { left:4.2%; top:7.65%; width:12.2%; height:10.85%; }
   .brooklyn-scene .beach-calendar { left:71.05%; top:9.5%; width:15.2%; height:14.1%; }
-  .room-phone-glow { --glow-x:34.4%; --glow-y:32.6%; }
+  .room-sun-wash { --sunbeam-shape:polygon(24% 18%,65% 18%,50% 52%,8% 52%); }
+  .room-window-light { left:24.4%; top:7.2%; width:41.3%; height:11.9%; --window-clip:polygon(2% 5%,99% 0,100% 96%,0 100%); }
+  .room-phone-glow { --glow-x:34.4%; --glow-y:32.6%; --face-x:23.8%; --face-y:29.6%; }
+  .coffee-steam { left:17.3%; top:49.8%; width:5.2%; height:7.2%; }
   .brooklyn-scene .calendar-small .calendar-grid { font-size:8px; }
 }
 @media (max-aspect-ratio:13/20) {
@@ -358,7 +466,10 @@
   .brooklyn-scene { left:0; top:0; width:100%; height:100%; }
   .guest-clock { left:15.9%; top:14.7%; width:13.4%; height:6.35%; }
   .brooklyn-scene .beach-calendar { left:60.4%; top:14.6%; width:32.7%; height:11.5%; }
-  .room-phone-glow { --glow-x:34.7%; --glow-y:33.4%; }
+  .room-sun-wash { --sunbeam-shape:polygon(36% 9%,84% 9%,57% 34%,18% 34%); }
+  .room-window-light { left:38%; top:3.1%; width:47%; height:6%; --window-clip:polygon(3% 15%,98% 0,100% 82%,0 100%); }
+  .room-phone-glow { --glow-x:34.7%; --glow-y:33.4%; --face-x:24.4%; --face-y:29.2%; }
+  .coffee-steam { left:20.3%; top:43.2%; width:6.2%; height:5.8%; }
   .brooklyn-scene .calendar-small .calendar-grid { font-size:6px; }
 }
 @media (min-aspect-ratio:19/20) and (max-aspect-ratio:13/10) {
@@ -366,5 +477,8 @@
   .brooklyn-scene { left:0; top:0; width:100%; height:100%; }
   .guest-clock { left:24.8%; top:8.7%; width:6.5%; height:13.2%; }
   .brooklyn-scene .beach-calendar { left:60.4%; top:10.9%; width:8%; height:16.2%; }
-  .room-phone-glow { --glow-x:41.4%; --glow-y:38.7%; }
+  .room-sun-wash { --sunbeam-shape:polygon(35% 18%,59% 18%,51% 63%,24% 63%); }
+  .room-window-light { left:34.4%; top:7.6%; width:23.8%; height:14.4%; --window-clip:polygon(3% 8%,98% 0,100% 91%,0 100%); }
+  .room-phone-glow { --glow-x:41.4%; --glow-y:38.7%; --face-x:35.8%; --face-y:34.3%; }
+  .coffee-steam { left:31.45%; top:54.8%; width:3.8%; height:8%; }
 }

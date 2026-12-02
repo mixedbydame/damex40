@@ -22,3 +22,4 @@
 - [x] Remove visible artwork descriptions and constrain image zoom to full-cover minimum.
 - [x] Modernize calendar with a blurred translucent room backdrop, preserving readability and no scrolling.
 - [x] Restore all three original room compositions; remove the rejected skin smoothing.
+- [x] Add overlay-only window light, intermittent face glow and coffee steam; verify all screen shapes without changing the photos.
