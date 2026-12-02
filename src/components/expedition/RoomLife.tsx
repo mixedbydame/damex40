@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
-import base from "@/assets/room_base_v2.webp.asset.json";
-import balloons from "@/assets/room_balloons.webp.asset.json";
+import base from "@/assets/room_base_v4.webp.asset.json";
+import balloons from "@/assets/room_balloons_v3.webp.asset.json";
 import plantL from "@/assets/room_plant_left.webp.asset.json";
 import plantR from "@/assets/room_plant_right.webp.asset.json";
 import { wind } from "./WindowView";
@@ -98,6 +98,15 @@ export function RoomLife() {
 
   return (
     <>
+      <Layer src={plantR.url} style={PLANT_R} origin="51% 100%" layerRef={pr} shadowRef={prSh} shadow={{ x: 4, y: 2, blur: 5, o: 0.22 }} />
+      <Layer src={plantL.url} style={PLANT_L} origin="23% 94%" layerRef={pl} shadowRef={plSh} shadow={{ x: 5, y: 2, blur: 5, o: 0.2 }} />
+      <div className="pointer-events-none absolute" style={BALLOONS} aria-hidden>
+        <img ref={balSh} src={balloons.url} alt="" className="absolute inset-0 h-full w-full" style={{ filter: "brightness(0) blur(6px)", opacity: 0.16, transformOrigin: "53% 94%" }} />
+        <div ref={bal} className="absolute inset-0" style={{ transformOrigin: "53% 94%" }}>
+          <img src={balloons.url} alt="" className="absolute inset-0 h-full w-full" />
+          <div ref={shine} className="absolute inset-0 mix-blend-screen" style={maskStyle} />
+        </div>
+      </div>
       {/* daylight from the window: pool on the floor, cast down and to the right */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" style={{ maskImage: "radial-gradient(ellipse 30% 22% at 32% 86%, black 40%, transparent 100%)" }} aria-hidden>
         <div className="absolute inset-0 mix-blend-soft-light" style={{ background: "linear-gradient(160deg, oklch(1 0.04 85 / 0.55), oklch(1 0.03 85 / 0.2) 80%)" }} />
@@ -112,15 +121,6 @@ export function RoomLife() {
       {/* rim light on Dame's window-facing side */}
       <div className="pointer-events-none absolute mix-blend-screen" style={{ left: "18%", top: "26%", width: "20%", height: "30%", background: "radial-gradient(ellipse at 20% 40%, oklch(0.95 0.05 80 / 0.22), transparent 65%)" }} aria-hidden />
 
-      <Layer src={plantR.url} style={PLANT_R} origin="51% 100%" layerRef={pr} shadowRef={prSh} shadow={{ x: 4, y: 2, blur: 5, o: 0.22 }} />
-      <Layer src={plantL.url} style={PLANT_L} origin="23% 94%" layerRef={pl} shadowRef={plSh} shadow={{ x: 5, y: 2, blur: 5, o: 0.2 }} />
-      <div className="pointer-events-none absolute" style={BALLOONS} aria-hidden>
-        <img ref={balSh} src={balloons.url} alt="" className="absolute inset-0 h-full w-full" style={{ filter: "brightness(0) blur(6px)", opacity: 0.16, transformOrigin: "53% 94%" }} />
-        <div ref={bal} className="absolute inset-0" style={{ transformOrigin: "53% 94%" }}>
-          <img src={balloons.url} alt="" className="absolute inset-0 h-full w-full" />
-          <div ref={shine} className="absolute inset-0 mix-blend-screen" style={maskStyle} />
-        </div>
-      </div>
     </>
   );
 }
