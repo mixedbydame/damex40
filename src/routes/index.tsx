@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import beach from "@/assets/dame-hammock-corrected.png.asset.json";
+import phoneBeach from "@/assets/beach-phone.webp.asset.json";
+import tabletBeach from "@/assets/beach-tablet.webp.asset.json";
+import desktopBeach from "@/assets/beach-desktop.webp.asset.json";
 import { AdminView } from "@/components/expedition/AdminView";
 import { BeachHotspots } from "@/components/beach/BeachHotspots";
 import { BeachMusic } from "@/components/beach/BeachMusic";
@@ -25,18 +27,22 @@ function Index() {
   if (admin) return <AdminView />;
 
   return (
-    <main className="fixed inset-0 flex h-dvh w-full items-center justify-center overflow-hidden bg-ocean">
-      <div className="relative aspect-square h-[min(100dvh,100vw)] w-[min(100dvh,100vw)]">
-        <img
-          src={beach.url}
+    <main className="fixed inset-0 h-dvh w-full overflow-hidden bg-ocean">
+      <div className="beach-artwork">
+        <picture>
+          <source media="(max-aspect-ratio: 13/20)" srcSet={phoneBeach.url} />
+          <source media="(max-aspect-ratio: 13/10)" srcSet={tabletBeach.url} />
+          <img
+          src={desktopBeach.url}
           alt="Dame relaxing in a hammock between palm trees on Playa Rincón, Dominican Republic"
           fetchPriority="high"
-          className="block h-full w-full object-contain"
+          className="block h-full w-full"
           draggable={false}
         />
+        </picture>
         <BeachHotspots />
-        <BeachMusic />
       </div>
+      <BeachMusic />
     </main>
   );
 }

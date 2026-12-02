@@ -4,9 +4,9 @@ import { PARTY, WAYPOINTS } from "@/lib/party";
 
 type Id = "calendar" | "castle" | "treasure";
 
-const SPOTS: { id: Id; label: string; left: number; top: number; w: number; h: number }[] = [
-  { id: "castle", label: "Sandcastle — countdown", left: 81, top: 66, w: 18, h: 17 },
-  { id: "treasure", label: "Treasure map — the route", left: 11, top: 77, w: 33, h: 15 },
+const SPOTS: { id: Id; label: string }[] = [
+  { id: "castle", label: "Sandcastle — countdown" },
+  { id: "treasure", label: "Treasure map — the route" },
 ];
 
 function useCountdown() {
@@ -57,13 +57,12 @@ export function BeachHotspots() {
           type="button"
           aria-label="Calendar — see the schedule"
           onClick={() => setOpen("calendar")}
-          style={{ left: "84.4%", top: "23%", width: "14%", height: "12.8%", borderRadius: 2 }}
-          className="absolute overflow-hidden bg-note-off p-[0.6%] text-left text-ink shadow-md"
+          className="beach-calendar absolute overflow-hidden rounded-sm bg-note-off p-1 text-left text-ink shadow-md"
         >
-          <motion.span layoutId="spot-calendar-title" className="block border-b border-ink/40 text-center font-mono text-[min(1.1vmin,11px)] font-bold uppercase">
+          <motion.span layoutId="spot-calendar-title" className="block border-b border-ink/40 text-center font-mono text-[10px] font-bold uppercase">
             Sat · Jan 29
           </motion.span>
-          <span className="mt-[4%] block text-[min(0.95vmin,10px)] leading-tight">
+          <span className="mt-1 block text-[9px] leading-tight">
             <Schedule compact />
           </span>
         </motion.button>
@@ -77,8 +76,7 @@ export function BeachHotspots() {
             type="button"
             aria-label={s.label}
             onClick={() => setOpen(s.id)}
-            style={{ left: `${s.left}%`, top: `${s.top}%`, width: `${s.w}%`, height: `${s.h}%`, borderRadius: 12 }}
-            className="absolute bg-transparent outline-hidden focus-visible:ring-4 focus-visible:ring-primary"
+            className={`beach-${s.id} absolute rounded-md bg-transparent outline-hidden focus-visible:ring-4 focus-visible:ring-primary`}
           />
         ),
       )}
@@ -101,7 +99,7 @@ export function BeachHotspots() {
             role="dialog"
             aria-label={open === "calendar" ? "Schedule" : open === "castle" ? "Countdown" : "Route"}
             style={{ borderRadius: 12 }}
-            className="pointer-events-auto w-[min(88%,420px)] bg-note-off p-5 text-ink shadow-hard"
+            className="pointer-events-auto max-h-[90dvh] w-[min(88vw,420px)] overflow-y-auto bg-note-off p-5 text-ink shadow-hard"
           >
             {open === "calendar" && (
               <>

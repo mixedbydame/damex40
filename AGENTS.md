@@ -35,6 +35,6 @@ use the editor.
 - Route map uses Google Maps JS (managed connector browser key, google.maps.Marker, no mapId). Why: user wanted a real satellite map; Google Earth cannot be embedded.
 - Party name, date and venues live in src/lib/party.ts. Why: one place to edit invitation facts.
 - Public headcounts refresh by polling every 10s. Why: simpler than realtime for a small party.
-- Public index renders the beach asset directly in a fixed viewport with object-contain; the host search mode remains separate. Why: the entire picture stays visible without scrolling, cropping, or canvas distortion.
-- Beach hotspots live in src/components/beach/BeachHotspots.tsx inside a square box sized min(100dvh,100vw) so % positions match the image; opening uses motion layoutId shared-element transitions. Why: user wants every interactive item to expand from where it sits.
+- Public index selects portrait-phone, portrait-tablet or panoramic-desktop artwork by viewport aspect ratio, uniformly cover-scaled in a fixed viewport; host mode remains separate. Why: full-screen artwork must have no empty bars or stretched anatomy.
+- Beach hotspots share the artwork's coordinate space with per-composition CSS positions; opening uses motion layoutId shared-element transitions and viewport-constrained dialogs. Why: interactive objects stay aligned when the full-screen artwork changes shape.
 - Public beach music uses a single native audio element with a CDN asset, looping playback and a gesture fallback; keep it outside hotspot dialogs and off the host view. Why: ad-free playback must continue while guests explore, respecting browser autoplay restrictions and manual pause.
