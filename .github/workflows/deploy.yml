@@ -1,0 +1,78 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # GITHUB_PAGES makes vite.config.ts use base "/damex40/" and prerender the
+      # home page, which is what a static host like GitHub Pages needs.
+      - name: Build the app for GitHub Pages
+        run: bun run build
+        env:
+          GITHUB_PAGES: "true"
+
+      # The invitation artwork is served by Lovable's asset host at /__l5e/...
+      # paths that do not exist on GitHub Pages, so copy the bytes into the site
+      # and point every reference at them under the /damex40/ sub-path.
+      - name: Bundle the invitation artwork into the site
+        env:
+          ARTWORK_ORIGIN: https://damex40.lovable.app
+        run: |
+          grep -rho '/__l5e/[^"]*' dist/client --include='*.html' | sort -u | while read -r path; do
+            dest="dist/client$path"
+            mkdir -p "$(dirname "$dest")"
+            curl -fsSL "$ARTWORK_ORIGIN$path" -o "$dest"
+          done
+          find dist/client -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' \) -print0 |
+            xargs -0 sed -i \
+              -e 's#\(/damex40\)\?/__l5e/#/damex40/__l5e/#g' \
+              -e 's#href="/favicon.ico"#href="/damex40/favicon.ico"#g'
+
+      # The build writes the static site to dist/client and the server bundle to
+      # dist/server; GitHub Pages can only serve the static half.
+      - name: Mark the site as Jekyll-free
+        run: touch dist/client/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the built site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/client
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
