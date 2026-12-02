@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import phoneRoom from "@/assets/brooklyn-consistent-phone.webp.asset.json";
-import tabletRoom from "@/assets/brooklyn-consistent-tablet.webp.asset.json";
-import desktopRoom from "@/assets/brooklyn-consistent-desktop.webp.asset.json";
-import squareRoom from "@/assets/brooklyn-consistent-square.webp.asset.json";
+import phoneRoom from "@/assets/brooklyn-furnished-phone.webp.asset.json";
+import tabletRoom from "@/assets/brooklyn-furnished-tablet.webp.asset.json";
+import desktopRoom from "@/assets/brooklyn-furnished-desktop.webp.asset.json";
 import { AdminView } from "@/components/expedition/AdminView";
 import { BeachHotspots } from "@/components/beach/BeachHotspots";
 import { BeachMusic } from "@/components/beach/BeachMusic";
@@ -33,7 +32,7 @@ function Index() {
       <div className="brooklyn-artwork">
         <picture>
           <source media="(max-aspect-ratio: 13/20)" srcSet={phoneRoom.url} />
-          <source media="(min-aspect-ratio: 19/20) and (max-aspect-ratio: 13/10)" srcSet={squareRoom.url} />
+          <source media="(min-aspect-ratio: 19/20)" srcSet={desktopRoom.url} />
           <source media="(max-aspect-ratio: 13/10)" srcSet={tabletRoom.url} />
           <img
           src={desktopRoom.url}

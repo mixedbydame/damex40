@@ -11,7 +11,7 @@ export function GuestClock() {
     return () => { clearInterval(timer); document.removeEventListener("visibilitychange", update); };
   }, []);
   const angles = now ? localClockAngles(now) : null;
-  return <svg viewBox="0 0 100 100" className="guest-clock" role="img" aria-label={now ? `Your local time: ${now.toLocaleTimeString()}` : "Wall clock"} data-local-clock={now?.getTime()}>
+  return <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="guest-clock" role="img" aria-label={now ? `Your local time: ${now.toLocaleTimeString()}` : "Wall clock"} data-local-clock={now?.getTime()}>
     {Array.from({ length: 60 }, (_, i) => <path key={i} d={i % 5 === 0 ? "M50 5V10" : "M50 5V7"} transform={`rotate(${i * 6} 50 50)`} className="clock-tick" />)}
     {Array.from({ length: 12 }, (_, i) => {
       const angle = (i + 1) * Math.PI / 6;

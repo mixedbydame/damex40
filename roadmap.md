@@ -1,3 +1,6 @@
+- [x] Furnish empty room areas with appropriate furniture, plants and accessories.
+- [x] Correct tattoo to background quad, smaller and partially covered by shorts.
+- [x] Repair clock framing/alignment and verify across screens.
 - [x] Correct compact adult anatomy, separate legs and add the left-quad tattoo using the uploaded photos.
 - [x] Preserve one identical master drawing and charging cable across phone/tablet/desktop outpaints.
 - [x] Replace generated calendar numbers with a single accurately positioned SVG print.
