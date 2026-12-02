@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>40th</title>
+  <style>
+    :root { --paper: oklch(0.917 0.014 80); --ink: oklch(0.255 0.008 70); --birthday: oklch(0.62 0.12 38); }
+  </style>
+  <rect x="1" y="1" width="62" height="62" rx="8" fill="var(--paper)"/>
+  <g fill="var(--ink)" font-family="Georgia, 'Times New Roman', serif">
+    <text x="4" y="48" font-size="43" font-weight="bold">40</text>
+    <text x="47" y="25" font-size="12" font-style="italic" font-weight="bold">th</text>
+  </g>
+  <path d="M9 55 Q30 57 51 54" fill="none" stroke="var(--birthday)" stroke-width="3" stroke-linecap="round"/>
+</svg>
