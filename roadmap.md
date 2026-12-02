@@ -21,4 +21,4 @@
 - [x] Remove calendar scrolling; open with date selection and show only the selected day's details.
 - [x] Remove visible artwork descriptions and constrain image zoom to full-cover minimum.
 - [x] Modernize calendar with a blurred translucent room backdrop, preserving readability and no scrolling.
-- [x] Reduce couch-pattern contamination on skin in all three room compositions while preserving the original drawing.
+- [x] Restore all three original room compositions; remove the rejected skin smoothing.
