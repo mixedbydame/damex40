@@ -18,3 +18,4 @@
 - [ ] Exact meeting locations and day details (waiting on user).
 
 - [x] Update the calendar with January 26 Boat day, January 28 OcoaBay Wine tour/day, and January 29 Birthday Celebration; verify day selection.
+- [x] Remove calendar scrolling; open with date selection and show only the selected day's details.

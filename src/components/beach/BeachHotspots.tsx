@@ -61,13 +61,14 @@ function useCountdown() {
 
 export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" }) {
   const [open, setOpen] = useState<Id | null>(null);
-  const [selectedDay, setSelectedDay] = useState(26);
+  const [selectedDay, setSelectedDay] = useState<number | null>(null);
   const countdown = useCountdown();
   const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
   const show = (id: Id, trigger: HTMLElement) => {
     triggerRef.current = trigger;
+    if (id === "calendar") setSelectedDay(null);
     setOpen(id);
   };
 
@@ -84,7 +85,7 @@ export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" })
     };
     window.addEventListener("keydown", k);
     return () => { clearTimeout(focusTimer); window.removeEventListener("keydown", k); };
-  }, [open]);
+  }, [open, selectedDay]);
 
   return (
     <MotionConfig reducedMotion="user"><LayoutGroup>
@@ -127,14 +128,15 @@ export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" })
             aria-modal="true"
             aria-label={open === "calendar" ? "Schedule" : open === "castle" ? "Countdown" : "Route"}
             transition={{layout: {type: "spring", stiffness: 170, damping: 27}}}
-            className={open === "castle" ? "beach-countdown-dialog fixed left-1/2 top-1/2 z-40 w-[min(88vw,420px)] -translate-x-1/2 -translate-y-1/2 bg-note-off p-6 text-ink" : "beach-portal fixed inset-0 z-40 h-dvh w-full overflow-y-auto bg-card text-ink"}
+            className={open === "castle" ? "beach-countdown-dialog fixed left-1/2 top-1/2 z-40 w-[min(88vw,420px)] -translate-x-1/2 -translate-y-1/2 bg-note-off p-6 text-ink" : "beach-portal fixed inset-0 z-40 h-dvh w-full overflow-hidden bg-card text-ink"}
           >
             <Button type="button" variant="ghost" size="icon" aria-label="Close" title="Close" className="portal-close" onClick={() => setOpen(null)}><X /></Button>
             {open === "calendar" && (
               <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: .2}} className="portal-calendar-content">
-                <header><p className="font-mono text-sm uppercase">Dame's 40th</p><h2 className="mt-2 text-3xl font-bold">January 26–29, 2028</h2></header>
-                <CalendarMonth selectedDay={selectedDay} onSelect={setSelectedDay} />
-                <CalendarSchedule selectedDay={selectedDay} onSelect={setSelectedDay} />
+                {selectedDay === null ? <>
+                  <header><p className="font-mono text-sm uppercase">Dame's 40th</p><h2 className="mt-2 text-3xl font-bold">January 2028</h2></header>
+                  <CalendarMonth onSelect={setSelectedDay} />
+                </> : <CalendarSchedule selectedDay={selectedDay} onBack={() => setSelectedDay(null)} />}
               </motion.div>
             )}
             {open === "castle" && (

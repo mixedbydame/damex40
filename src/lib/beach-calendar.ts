@@ -1,4 +1,8 @@
-import { PARTY } from "./party";
+import { CELEBRATION_DAYS, PARTY } from "./party";
+
+export function selectedCalendarEvent(day: number | null) {
+  return CELEBRATION_DAYS.find(event => event.day === day) ?? null;
+}
 
 export function invitationMonth() {
   const firstWeekday = new Date(PARTY.year, PARTY.month, 1).getDay();

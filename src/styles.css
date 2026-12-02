@@ -203,7 +203,13 @@
 .beach-portal { background-image:radial-gradient(color-mix(in oklab,var(--wood) 8%,transparent) .6px,transparent .6px); background-size:6px 6px; }
 .portal-close { position:absolute; right:max(16px,env(safe-area-inset-right)); top:max(16px,env(safe-area-inset-top)); z-index:2; background:var(--calendar-paper); border-radius:50%; }
 .portal-calendar-content,.portal-map-content { min-height:100%; width:min(100%,1100px); margin:auto; padding:72px 36px 36px; display:flex; flex-direction:column; justify-content:center; gap:28px; }
-.portal-calendar-content { width:min(100%,820px); }
+.portal-calendar-content { width:min(100%,820px); height:100%; min-height:0; justify-content:flex-start; gap:20px; padding:64px 24px 24px; overflow:hidden; }
+.portal-calendar-content > header { flex-shrink:0; }
+.portal-calendar-content .calendar-month { width:min(100%,520px); flex:1; min-height:0; max-height:530px; margin:auto; display:flex; flex-direction:column; }
+.portal-calendar-content .calendar-heading { flex-shrink:0; }
+.portal-calendar-content .calendar-grid { flex:1; min-height:0; grid-template-rows:repeat(7,minmax(0,1fr)); }
+.portal-calendar-content .calendar-grid > span,.portal-calendar-content .calendar-grid > button { aspect-ratio:auto; height:100%; min-height:0; }
+.calendar-day-detail { width:min(100%,560px); margin:auto; }
 .calendar-month { width:min(100%,520px); margin:auto; font-family:Georgia,serif; }
 .calendar-month .calendar-heading { font-size:22px; margin-bottom:18px; }
 .calendar-month .calendar-grid { font-size:20px; gap:10px; }
@@ -269,6 +275,15 @@
   .portal-calendar-content,.portal-map-content { padding:68px 20px 24px; gap:24px; }
   .calendar-month .calendar-grid { font-size:17px; gap:5px; }
   .portal-calendar-content h2,.portal-map-content h2 { font-size:25px; }
+}
+@media (max-height:500px) {
+  .portal-calendar-content { padding:48px 20px 12px; gap:8px; }
+  .portal-calendar-content > header h2 { font-size:22px; margin-top:0; }
+  .portal-calendar-content .calendar-heading { font-size:16px; margin-bottom:6px; padding-bottom:4px; }
+  .portal-calendar-content .calendar-grid { font-size:16px; gap:3px; }
+  .calendar-day-detail > button { margin-bottom:8px; }
+  .calendar-day-detail > header { margin-bottom:12px; padding-bottom:12px; }
+  .calendar-day-detail dl { gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (prefers-reduced-motion:reduce) { .wave,.water-gleam { animation:none; } }
 
