@@ -207,7 +207,7 @@
 .calendar-weekday { color:var(--wood); font-weight:bold; }
 .calendar-birthday { border-radius:50%; background:var(--primary); color:var(--primary-foreground); font-weight:bold; }
 .beach-portal { background-image:radial-gradient(color-mix(in oklab,var(--wood) 8%,transparent) .6px,transparent .6px); background-size:6px 6px; }
-.calendar-backdrop { background:var(--calendar-backdrop-tint); -webkit-backdrop-filter:blur(9px); backdrop-filter:blur(9px); }
+.calendar-backdrop { background:var(--calendar-backdrop-tint); backdrop-filter:blur(9px); }
 .calendar-glass { background:var(--calendar-glass-tint); background-image:none; color:var(--calendar-glass-ink); --ink:var(--calendar-glass-ink); --muted-foreground:var(--calendar-glass-muted); --wood:var(--calendar-glass-muted); --note-off:var(--calendar-event-fill); }
 .calendar-glass .portal-close { background:var(--calendar-event-fill); }
 .calendar-glass .calendar-month { font-family:var(--font-sans); }
