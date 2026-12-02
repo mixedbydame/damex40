@@ -1,4 +1,5 @@
 import base from "@/assets/beach-motion-base.webp.asset.json";
+import type { BeachKind } from "./beach-motion";
 import asset0 from "@/assets/palm-left-tip.webp.asset.json";
 import asset1 from "@/assets/palm-left-long.webp.asset.json";
 import asset2 from "@/assets/palm-middle.webp.asset.json";
@@ -30,4 +31,4 @@ export const beachLayers = [
   { ...{"id": "balloon-red", "kind": "balloon", "x": 939, "y": 483, "width": 85, "height": 111, "anchorX": 994.304, "anchorY": 592.896, "phase": 5.4}, url: asset11.url },
   { ...{"id": "boat-left", "kind": "boat", "x": 534, "y": 321, "width": 125, "height": 38, "anchorX": 587.776, "anchorY": 347.136, "phase": 1.1}, url: asset12.url },
   { ...{"id": "boat-right", "kind": "boat", "x": 702, "y": 341, "width": 98, "height": 38, "anchorX": 745.472, "anchorY": 365.568, "phase": 4.3}, url: asset13.url },
-] as const;
+] as const satisfies readonly { id: string; kind: BeachKind; x: number; y: number; width: number; height: number; anchorX: number; anchorY: number; phase: number; url: string }[];

@@ -164,7 +164,8 @@ export function BeachLife() {
               for (let row = 0; row < layer.height; row += 3) {
                 const distance = layer.kind === "palm" ? row / layer.height : 1 - row / layer.height;
                 const bend = pose.bend * distance * distance * (1 + breeze * 0.35);
-                const height = Math.min(3, layer.height - row);
+                // Overlap scanlines to avoid antialiased seams when the layer rotates.
+                const height = Math.min(4, layer.height - row);
                 ctx.drawImage(image, 0, row, layer.width, height, layer.x + bend, layer.y + row, layer.width, height);
               }
             } else {
