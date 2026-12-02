@@ -1,3 +1,6 @@
+- [x] Rebuild a cohesive room with reachable coffee table, flip-flops and consistent lighting.
+- [x] Improve mobile framing and readable calendar; retain live clock, subtle glow and music.
+- [x] Verify artwork and interactions on phone, tablet and desktop.
 - [x] Furnish empty room areas with appropriate furniture, plants and accessories.
 - [x] Correct tattoo to background quad, smaller and partially covered by shorts.
 - [x] Repair clock framing/alignment and verify across screens.

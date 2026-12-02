@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import phoneRoom from "@/assets/brooklyn-furnished-phone.webp.asset.json";
-import tabletRoom from "@/assets/brooklyn-furnished-tablet.webp.asset.json";
-import desktopRoom from "@/assets/brooklyn-furnished-desktop.webp.asset.json";
+import phoneRoom from "@/assets/brooklyn-cohesive-phone.webp.asset.json";
+import tabletRoom from "@/assets/brooklyn-complete-tablet.webp.asset.json";
+import desktopRoom from "@/assets/brooklyn-cohesive-desktop.webp.asset.json";
 import { AdminView } from "@/components/expedition/AdminView";
 import { BeachHotspots } from "@/components/beach/BeachHotspots";
 import { BeachMusic } from "@/components/beach/BeachMusic";
@@ -43,7 +43,7 @@ function Index() {
         />
         </picture>
         <div className="brooklyn-scene">
-          <svg className="room-phone-glow" viewBox="0 0 1024 1024" aria-hidden="true">
+          <svg className="room-phone-glow" viewBox="0 0 1104 1472" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <radialGradient id="phone-soft-light">
                 <stop offset="0" className="phone-light-center" />
@@ -51,8 +51,8 @@ function Index() {
               </radialGradient>
             </defs>
             <g className="phone-light-breathe">
-              <ellipse cx="330" cy="365" rx="48" ry="43" fill="url(#phone-soft-light)" />
-              <ellipse cx="277" cy="327" rx="30" ry="38" fill="url(#phone-soft-light)" className="phone-face-spill" />
+              <ellipse className="phone-screen-spot" cx="380" cy="480" rx="43" ry="48" fill="url(#phone-soft-light)" />
+              <ellipse className="phone-face-spill" cx="291" cy="450" rx="32" ry="40" fill="url(#phone-soft-light)" />
             </g>
           </svg>
           <GuestClock />
