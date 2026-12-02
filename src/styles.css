@@ -111,6 +111,9 @@
   --land: oklch(0.69 0.04 170);
   --ink: oklch(0.255 0.008 70);
   --shadow-hard: 3px 3px 0 var(--ink);
+  --beach-foam: oklch(0.96 0.025 95);
+  --beach-water-shadow: oklch(0.43 0.06 205);
+  --beach-reflection: oklch(0.98 0.035 90 / 0.55);
   --chart-1: oklch(0.62 0.12 38);
   --chart-2: oklch(0.69 0.04 170);
   --chart-3: oklch(0.86 0.12 88);
@@ -171,4 +174,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .sea-glint { animation: none; }
+  .animate-ping { animation: none; }
 }
