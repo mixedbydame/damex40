@@ -17,7 +17,9 @@ const MotionButton = motion.create(Button);
 
 function CalendarMonth({ small = false, illustrated = false }: { small?: boolean; illustrated?: boolean }) {
   const month = invitationMonth();
-  if (illustrated) return <svg className="room-calendar-print" viewBox="0 0 120 160" aria-hidden="true">
+  if (illustrated) return <svg className="room-calendar-print" viewBox="0 0 120 160" preserveAspectRatio="none" aria-hidden="true">
+    <defs><filter id="calendar-letterpress"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" seed="29" result="grain" /><feDisplacementMap in="SourceGraphic" in2="grain" scale=".35" xChannelSelector="R" yChannelSelector="G" /></filter></defs>
+    <g filter="url(#calendar-letterpress)">
     <text x="60" y="19" textAnchor="middle" className="room-calendar-title">JANUARY {month.year}</text>
     <path d="M6 27H114" className="room-calendar-rule" />
     {["S", "M", "T", "W", "T", "F", "S"].map((day, i) => <text key={i} x={13 + i * 15.6} y="40" textAnchor="middle" className="room-calendar-weekday">{day}</text>)}
@@ -26,6 +28,7 @@ function CalendarMonth({ small = false, illustrated = false }: { small?: boolean
       const x = 13 + index % 7 * 15.6, y = 57 + Math.floor(index / 7) * 17;
       return <g key={i}>{i + 1 === month.selectedDay && <ellipse cx={x} cy={y - 2.5} rx="6.8" ry="6.8" className="room-calendar-circle" />}<text x={x} y={y} textAnchor="middle" className="room-calendar-day">{i + 1}</text></g>;
     })}
+    </g>
   </svg>;
   return <div className={small ? "calendar-small" : "calendar-month"}>
     <p className="calendar-heading">JANUARY {month.year}</p>

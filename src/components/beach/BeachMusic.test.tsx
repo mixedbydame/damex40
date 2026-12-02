@@ -46,4 +46,33 @@ describe("Beach soundtrack", () => {
     await waitFor(() => expect(play).toHaveBeenCalledTimes(2));
     expect(audio.currentTime).toBe(35);
   });
+
+  it("advances to the next uploaded track and wraps to the first", async () => {
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    const view = render(<BeachMusic tracks={[
+      { title: "For You", artist: "Khaid", url: "/first.mp3" },
+      { title: "Second", artist: "Guest", url: "/second.mp3" },
+    ]} />);
+    const audio = view.container.querySelector("audio");
+    if (!audio) throw new Error("Missing audio");
+    fireEvent.click(view.getByRole("button", { name: "Next song" }));
+    expect(audio.getAttribute("src")).toBe("/second.mp3");
+    fireEvent.click(view.getByRole("button", { name: "Next song" }));
+    expect(audio.getAttribute("src")).toBe("/first.mp3");
+  });
+
+  it("moves to the next song automatically when a track finishes", async () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    const view = render(<BeachMusic tracks={[
+      { title: "For You", artist: "Khaid", url: "/first.mp3" },
+      { title: "Second", artist: "Guest", url: "/second.mp3" },
+    ]} />);
+    const audio = view.container.querySelector("audio");
+    if (!audio) throw new Error("Missing audio");
+    await waitFor(() => expect(play).toHaveBeenCalledTimes(1));
+    expect(audio.loop).toBe(false);
+    fireEvent.ended(audio);
+    expect(audio.getAttribute("src")).toBe("/second.mp3");
+    await waitFor(() => expect(play).toHaveBeenCalledTimes(2));
+  });
 });

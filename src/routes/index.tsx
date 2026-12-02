@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import phoneRoom from "@/assets/brooklyn-cohesive-phone.webp.asset.json";
-import tabletRoom from "@/assets/brooklyn-complete-tablet.webp.asset.json";
-import desktopRoom from "@/assets/brooklyn-cohesive-desktop.webp.asset.json";
+import phoneRoom from "@/assets/brooklyn-natural-phone.webp.asset.json";
+import tabletRoom from "@/assets/brooklyn-natural-tablet.webp.asset.json";
+import desktopRoom from "@/assets/brooklyn-natural-desktop.webp.asset.json";
 import { AdminView } from "@/components/expedition/AdminView";
 import { BeachHotspots } from "@/components/beach/BeachHotspots";
 import { BeachMusic } from "@/components/beach/BeachMusic";
