@@ -1,8 +1,6 @@
-- [x] Rebuild beach artwork from Dame's reference photos with improved hammock support, feet, calendar, Hispaniola map and blue speaker.
-- [x] Adapt artwork for full-screen phone, tablet and desktop.
-- [x] Add separately moving environmental layers without deforming Dame or the hammock.
-- [x] Make calendar and island map open with full-screen shared-element zoom transitions.
-- [x] Verify layouts, transitions, motion, audio and absence of glitches.
-- [ ] Character hand-switching and ankle-scratching (requires an authored character rig or approved animation clips).
+- [x] Replace the beach with Dame's illustrated Brooklyn apartment using the uploaded reference and likeness photo.
+- [x] Include blue headphones, navy shirt, olive running shorts, charging phone, high window and small brown rug.
+- [x] Preserve full-screen phone/tablet/desktop views, calendar interaction and background music.
+- [x] Add a device-local live wall clock and accurate January 2028 calendar with Saturday the 29th circled.
+- [x] Verify images, clock, calendar and layouts across screen sizes.
 - [ ] Real venue names/addresses (waiting on user).
-- [x] Play the uploaded “For You” by Khaid with ad-free looping playback and browser gesture fallback.

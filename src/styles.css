@@ -271,3 +271,32 @@
   .portal-calendar-content h2,.portal-map-content h2 { font-size:25px; }
 }
 @media (prefers-reduced-motion:reduce) { .wave,.water-gleam { animation:none; } }
+
+/* Room overlays use each illustration's native coordinate space. */
+.brooklyn-artwork { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:max(100vw,177.777778dvh); height:max(100dvh,56.25vw); }
+.brooklyn-scene { position:absolute; inset:0; }
+.guest-clock { position:absolute; left:7.45%; top:5.6%; width:9.5%; aspect-ratio:1; overflow:visible; }
+.clock-tick { stroke:var(--wood); stroke-width:.65; }
+.clock-number { fill:var(--ink); font:8px Georgia,serif; }
+.clock-hour,.clock-minute { stroke:var(--ink); stroke-linecap:round; fill:none; }
+.clock-hour { stroke-width:2.5; }
+.clock-minute { stroke-width:1.8; }
+.clock-second { stroke:var(--primary); stroke-width:.6; }
+.clock-hub { fill:var(--ink); }
+.brooklyn-scene .beach-calendar { left:71.15%; top:16%; width:10.4%; height:13%; background:transparent; transform:none; }
+.brooklyn-scene .calendar-small { padding:0; width:100%; }
+.brooklyn-scene .calendar-small .calendar-heading { display:none; }
+.brooklyn-scene .calendar-small .calendar-grid { height:100%; font-size:10px; }
+.brooklyn-scene .calendar-birthday { background:transparent; color:var(--ink); border:2px solid var(--primary); }
+@media (max-aspect-ratio:13/10) {
+  .brooklyn-artwork { width:max(100vw,75dvh); height:max(100dvh,133.333333vw); }
+  .guest-clock { left:4.3%; top:5.35%; width:16.5%; }
+  .brooklyn-scene .beach-calendar { left:58.6%; top:24.1%; width:16.75%; height:9.85%; }
+  .brooklyn-scene .calendar-small .calendar-grid { font-size:8px; }
+}
+@media (max-aspect-ratio:13/20) {
+  .brooklyn-artwork { width:max(100vw,47.368421dvh); height:max(100dvh,211.111111vw); }
+  .guest-clock { left:6.25%; top:7.9%; width:21.3%; }
+  .brooklyn-scene .beach-calendar { left:53.8%; top:26.8%; width:18%; height:7.2%; }
+  .brooklyn-scene .calendar-small .calendar-grid { font-size:6px; }
+}

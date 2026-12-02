@@ -56,7 +56,7 @@ function Schedule({ compact }: { compact?: boolean }) {
   );
 }
 
-export function BeachHotspots() {
+export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" }) {
   const [open, setOpen] = useState<Id | null>(null);
   const countdown = useCountdown();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -98,7 +98,7 @@ export function BeachHotspots() {
         </MotionButton>
       )}
 
-      {SPOTS.map((s) =>
+      {(scene === "room" ? [] : SPOTS).map((s) =>
         open === s.id ? null : (
           <MotionButton
             variant="ghost"
