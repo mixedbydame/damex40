@@ -1,6 +1,5 @@
-- [x] Replace the beach with Dame's illustrated Brooklyn apartment using the uploaded reference and likeness photo.
-- [x] Include blue headphones, navy shirt, olive running shorts, charging phone, high window and small brown rug.
-- [x] Preserve full-screen phone/tablet/desktop views, calendar interaction and background music.
-- [x] Add a device-local live wall clock and accurate January 2028 calendar with Saturday the 29th circled.
-- [x] Verify images, clock, calendar and layouts across screen sizes.
+- [x] Correct compact adult anatomy, separate legs and add the left-quad tattoo using the uploaded photos.
+- [x] Preserve one identical master drawing and charging cable across phone/tablet/desktop outpaints.
+- [x] Replace generated calendar numbers with a single accurately positioned SVG print.
+- [x] Verify all screen sizes, transitions, clock and calendar dates.
 - [ ] Real venue names/addresses (waiting on user).

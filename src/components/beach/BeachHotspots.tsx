@@ -15,8 +15,18 @@ const SPOTS: { id: Id; label: string }[] = [
 ];
 const MotionButton = motion.create(Button);
 
-function CalendarMonth({ small = false }: { small?: boolean }) {
+function CalendarMonth({ small = false, illustrated = false }: { small?: boolean; illustrated?: boolean }) {
   const month = invitationMonth();
+  if (illustrated) return <svg className="room-calendar-print" viewBox="0 0 120 160" aria-hidden="true">
+    <text x="60" y="19" textAnchor="middle" className="room-calendar-title">JANUARY {month.year}</text>
+    <path d="M6 27H114" className="room-calendar-rule" />
+    {["S", "M", "T", "W", "T", "F", "S"].map((day, i) => <text key={i} x={13 + i * 15.6} y="40" textAnchor="middle" className="room-calendar-weekday">{day}</text>)}
+    {Array.from({ length: month.days }, (_, i) => {
+      const index = month.firstWeekday + i;
+      const x = 13 + index % 7 * 15.6, y = 57 + Math.floor(index / 7) * 17;
+      return <g key={i}>{i + 1 === month.selectedDay && <ellipse cx={x} cy={y - 2.5} rx="6.8" ry="6.8" className="room-calendar-circle" />}<text x={x} y={y} textAnchor="middle" className="room-calendar-day">{i + 1}</text></g>;
+    })}
+  </svg>;
   return <div className={small ? "calendar-small" : "calendar-month"}>
     <p className="calendar-heading">JANUARY {month.year}</p>
     <div className="calendar-grid">
@@ -94,7 +104,7 @@ export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" })
           onClick={(e) => show("calendar", e.currentTarget)}
           className="beach-calendar absolute block overflow-hidden rounded-none p-0 text-left text-ink"
         >
-          <CalendarMonth small />
+          <CalendarMonth small illustrated={scene === "room"} />
         </MotionButton>
       )}
 
