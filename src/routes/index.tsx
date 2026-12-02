@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import beach from "@/assets/dame-hammock-corrected.png.asset.json";
 import { AdminView } from "@/components/expedition/AdminView";
 import { BeachHotspots } from "@/components/beach/BeachHotspots";
+import { BeachMusic } from "@/components/beach/BeachMusic";
 
 export const Route = createFileRoute("/")({
   validateSearch: (s: Record<string, unknown>): { admin?: boolean } =>
@@ -34,6 +35,7 @@ function Index() {
           draggable={false}
         />
         <BeachHotspots />
+        <BeachMusic />
       </div>
     </main>
   );
