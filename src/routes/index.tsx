@@ -28,7 +28,7 @@ function Index() {
   if (admin) return <AdminView />;
 
   return (
-    <main className="fixed inset-0 h-dvh w-full overflow-hidden bg-background">
+    <main aria-label="Dame's 40th birthday invitation" className="invitation-screen fixed inset-0 h-dvh w-full overflow-hidden bg-background">
       <div className="brooklyn-artwork">
         <picture>
           <source media="(max-aspect-ratio: 13/20)" srcSet={roomArtwork.phone} />
@@ -36,9 +36,9 @@ function Index() {
           <source media="(max-aspect-ratio: 13/10)" srcSet={roomArtwork.tablet} />
           <img
           src={roomArtwork.desktop}
-          alt="Dame wearing blue headphones, a navy shirt and olive running shorts, reclining on a light-blue couch in his Brooklyn apartment with a charging phone"
+          alt=""
           fetchPriority="high"
-          className="block h-full w-full"
+          className="room-image block h-full w-full"
           draggable={false}
         />
         </picture>

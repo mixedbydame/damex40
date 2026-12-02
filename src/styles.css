@@ -84,6 +84,12 @@
 
 :root {
   --radius: 0.5rem;
+  --calendar-glass-tint: oklch(0.98 0.005 220 / .68);
+  --calendar-backdrop-tint: oklch(0.25 0.01 220 / .12);
+  --calendar-glass-ink: oklch(0.22 0.012 220);
+  --calendar-glass-muted: oklch(0.39 0.012 220);
+  --calendar-glass-line: oklch(0.36 0.018 220 / .22);
+  --calendar-event-fill: oklch(0.89 0.025 200 / .85);
   --background: oklch(0.917 0.014 80);
   --foreground: oklch(0.255 0.008 70);
   --card: oklch(0.955 0.012 80);
@@ -201,6 +207,16 @@
 .calendar-weekday { color:var(--wood); font-weight:bold; }
 .calendar-birthday { border-radius:50%; background:var(--primary); color:var(--primary-foreground); font-weight:bold; }
 .beach-portal { background-image:radial-gradient(color-mix(in oklab,var(--wood) 8%,transparent) .6px,transparent .6px); background-size:6px 6px; }
+.calendar-backdrop { background:var(--calendar-backdrop-tint); -webkit-backdrop-filter:blur(9px); backdrop-filter:blur(9px); }
+.calendar-glass { background:var(--calendar-glass-tint); background-image:none; color:var(--calendar-glass-ink); --ink:var(--calendar-glass-ink); --muted-foreground:var(--calendar-glass-muted); --wood:var(--calendar-glass-muted); --note-off:var(--calendar-event-fill); }
+.calendar-glass .portal-close { background:var(--calendar-event-fill); }
+.calendar-glass .calendar-month { font-family:var(--font-sans); }
+.calendar-glass .calendar-heading { font-size:16px; font-weight:500; border-color:var(--calendar-glass-line); }
+.calendar-glass .calendar-weekday { font-size:12px; font-weight:500; color:var(--calendar-glass-muted); }
+.calendar-glass .calendar-grid > button { font-size:18px; }
+.calendar-glass .calendar-day-detail header { border-color:var(--calendar-glass-line); }
+.invitation-screen { overscroll-behavior:none; }
+.room-image { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; pointer-events:none; }
 .portal-close { position:absolute; right:max(16px,env(safe-area-inset-right)); top:max(16px,env(safe-area-inset-top)); z-index:2; background:var(--calendar-paper); border-radius:50%; }
 .portal-calendar-content,.portal-map-content { min-height:100%; width:min(100%,1100px); margin:auto; padding:72px 36px 36px; display:flex; flex-direction:column; justify-content:center; gap:28px; }
 .portal-calendar-content { width:min(100%,820px); height:100%; min-height:0; justify-content:flex-start; gap:20px; padding:64px 24px 24px; overflow:hidden; }

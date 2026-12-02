@@ -19,3 +19,6 @@
 
 - [x] Update the calendar with January 26 Boat day, January 28 OcoaBay Wine tour/day, and January 29 Birthday Celebration; verify day selection.
 - [x] Remove calendar scrolling; open with date selection and show only the selected day's details.
+- [x] Remove visible artwork descriptions and constrain image zoom to full-cover minimum.
+- [x] Modernize calendar with a blurred translucent room backdrop, preserving readability and no scrolling.
+- [x] Reduce couch-pattern contamination on skin in all three room compositions while preserving the original drawing.

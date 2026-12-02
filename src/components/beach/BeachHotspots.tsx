@@ -118,7 +118,7 @@ export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" })
       )}
 
       {typeof document !== "undefined" && createPortal(<AnimatePresence onExitComplete={() => triggerRef.current?.focus()}>
-        {open && <motion.div key="backdrop" className="fixed inset-0 z-30 bg-ink/60" initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}} onClick={() => setOpen(null)} />}
+        {open && <motion.div key="backdrop" className={`fixed inset-0 z-30 ${open === "calendar" ? "calendar-backdrop" : "bg-ink/60"}`} initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}} onClick={() => setOpen(null)} />}
         {open && (
           <motion.div
             key={open}
@@ -128,7 +128,7 @@ export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" })
             aria-modal="true"
             aria-label={open === "calendar" ? "Schedule" : open === "castle" ? "Countdown" : "Route"}
             transition={{layout: {type: "spring", stiffness: 170, damping: 27}}}
-            className={open === "castle" ? "beach-countdown-dialog fixed left-1/2 top-1/2 z-40 w-[min(88vw,420px)] -translate-x-1/2 -translate-y-1/2 bg-note-off p-6 text-ink" : "beach-portal fixed inset-0 z-40 h-dvh w-full overflow-hidden bg-card text-ink"}
+            className={open === "castle" ? "beach-countdown-dialog fixed left-1/2 top-1/2 z-40 w-[min(88vw,420px)] -translate-x-1/2 -translate-y-1/2 bg-note-off p-6 text-ink" : `beach-portal fixed inset-0 z-40 h-dvh w-full overflow-hidden text-ink ${open === "calendar" ? "calendar-glass" : "bg-card"}`}
           >
             <Button type="button" variant="ghost" size="icon" aria-label="Close" title="Close" className="portal-close" onClick={() => setOpen(null)}><X /></Button>
             {open === "calendar" && (

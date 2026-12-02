@@ -19,9 +19,9 @@ describe("self-hosted room pictures", () => {
     });
   });
 
-  it("ships the three complete originals without recompression", () => {
-    expect(statSync("public/images/dame-room-phone.webp").size).toBe(1803192);
-    expect(statSync("public/images/dame-room-tablet.webp").size).toBe(1813976);
-    expect(statSync("public/images/dame-room-desktop.webp").size).toBe(2211800);
+  it("ships all three full-size room compositions", () => {
+    for (const name of ["phone", "tablet", "desktop"]) {
+      expect(statSync(`public/images/dame-room-${name}.webp`).size).toBeGreaterThan(1_000_000);
+    }
   });
 });
