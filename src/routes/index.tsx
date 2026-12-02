@@ -7,6 +7,7 @@ import { Corkboard } from "@/components/expedition/Corkboard";
 import { RouteMap } from "@/components/expedition/RouteMap";
 import { Telemetry } from "@/components/expedition/Telemetry";
 import { RsvpDialog } from "@/components/expedition/RsvpDialog";
+import { RoomScene } from "@/components/expedition/RoomScene";
 import { AdminView } from "@/components/expedition/AdminView";
 
 const countsQuery = queryOptions({
@@ -61,7 +62,6 @@ function Expedition() {
     });
   };
   const goTo = (id: string) => {
-    if (id === tab) return;
     setTab(id);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -70,7 +70,7 @@ function Expedition() {
     if (!el) return;
     const r = el.getBoundingClientRect();
     const i = Math.min(SECTIONS.length - 1, Math.max(0, Math.floor(((clientX - r.left) / r.width) * SECTIONS.length)));
-    goTo(SECTIONS[i]!.id);
+    if (SECTIONS[i]!.id !== tab) goTo(SECTIONS[i]!.id);
   };
 
   return (
@@ -92,6 +92,8 @@ function Expedition() {
           Four decades of adventures deserve one great night. Pick the waypoints you'll join, plot your route, and get your passport stamped.
         </p>
       </header>
+
+      <div className="mb-8"><RoomScene onGo={goTo} onRsvp={() => setOpen(true)} /></div>
 
       <main className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-8 lg:grid-cols-12">
         <div className="grid content-start gap-6 lg:col-span-5">

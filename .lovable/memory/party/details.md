@@ -5,3 +5,4 @@ type: reference
 ---
 - Birthday: Dame's 40th.
 - Date: Saturday, January 29, 2028.
+- Host: Dame. Hero illustration drawn to look like him (backwards olive cap, sunglasses on cap).
