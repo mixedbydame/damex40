@@ -32,5 +32,6 @@ use the editor.
 ## Project rules
 - RSVP table has no client policies; all reads/writes go through server functions in src/lib/rsvp.functions.ts using the admin client. Why: guests are anonymous and guest names must stay private.
 - Host view (`/?admin=true`) is gated by the HOST_PASSCODE secret checked server-side. Why: no host accounts needed.
+- Route map uses Google Maps JS (managed connector browser key, google.maps.Marker, no mapId). Why: user wanted a real satellite map; Google Earth cannot be embedded.
 - Party name, date and venues live in src/lib/party.ts. Why: one place to edit invitation facts.
 - Public headcounts refresh by polling every 10s. Why: simpler than realtime for a small party.
