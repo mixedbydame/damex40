@@ -1,8 +1,9 @@
+- [x] Replace uploaded audio with the requested Spotify playlist and verify the player.
 - [x] Explain Spotify Liked Songs privacy and public playlist playback limitations.
 - [x] Redraw all room views without speaker, with casually placed sandals and matching calendar paper.
 - [x] Fix mobile clock alignment and verify all room overlays.
 - [x] Add playlist and next-song control.
-- [ ] Add additional songs (waiting on permitted audio uploads or user choice of a public Spotify playlist).
+- [x] Choose the public Spotify playlist instead of additional uploads.
 - [x] Rebuild a cohesive room with reachable coffee table, flip-flops and consistent lighting.
 - [x] Improve mobile framing and readable calendar; retain live clock, subtle glow and music.
 - [x] Verify artwork and interactions on phone, tablet and desktop.

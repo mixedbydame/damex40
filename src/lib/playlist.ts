@@ -1,10 +1,3 @@
-import song from "@/assets/khaid-for-you.mp3.asset.json";
-
-export type MusicTrack = { title: string; artist: string; url: string };
-export const ROOM_PLAYLIST: readonly MusicTrack[] = [
-  { title: "For You", artist: "Khaid", url: song.url },
-];
-
-export function nextTrackIndex(current: number, count: number) {
-  return count > 0 ? (current + 1) % count : 0;
-}
+export const SPOTIFY_PLAYLIST_ID = "4vivCkii2Myr1t7GmxjEmO";
+export const SPOTIFY_PLAYLIST_URL = `https://open.spotify.com/playlist/${SPOTIFY_PLAYLIST_ID}`;
+export const SPOTIFY_EMBED_URL = `https://open.spotify.com/embed/playlist/${SPOTIFY_PLAYLIST_ID}?utm_source=generator`;
