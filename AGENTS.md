@@ -35,4 +35,4 @@ use the editor.
 - Route map uses Google Maps JS (managed connector browser key, google.maps.Marker, no mapId). Why: user wanted a real satellite map; Google Earth cannot be embedded.
 - Party name, date and venues live in src/lib/party.ts. Why: one place to edit invitation facts.
 - Public headcounts refresh by polling every 10s. Why: simpler than realtime for a small party.
-- Opening beach scene uses BeachLife canvas composition over a static image fallback, separate painted cutouts, phase-offset wind and clipped water distortion; percentage hotspots stay in RoomScene. Why: independent natural motion preserves Dame's illustration and existing invitation actions; reduced motion and hidden/offscreen views suspend animation.
+- Public index renders the beach asset directly in a fixed viewport with object-contain; the host search mode remains separate. Why: the entire picture stays visible without scrolling, cropping, or canvas distortion.
