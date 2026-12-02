@@ -36,6 +36,18 @@ jobs:
         env:
           GITHUB_PAGES: "true"
 
+      # Depending on the build environment the static site lands either directly
+      # in dist or in dist/client next to the server bundle in dist/server.
+      # Normalise it so every later step has one site root: dist, with index.html
+      # at its top level. The build fails loudly here if no page was produced.
+      - name: Normalise the static site folder
+        run: |
+          if [ -d dist/client ]; then
+            cp -a dist/client/. dist/
+            rm -rf dist/client
+          fi
+          test -f dist/index.html
+
       # The invitation artwork is served by Lovable's asset host at /__l5e/...
       # paths that do not exist on GitHub Pages, so copy the bytes into the site
       # and point every reference at them under the /damex40/ sub-path.
@@ -43,20 +55,20 @@ jobs:
         env:
           ARTWORK_ORIGIN: https://damex40.lovable.app
         run: |
-          grep -rho '/__l5e/[^"]*' dist/client --include='*.html' | sort -u | while read -r path; do
-            dest="dist/client$path"
+          grep -rho '/__l5e/[^"]*' dist --include='*.html' | sort -u | while read -r path; do
+            dest="dist$path"
             mkdir -p "$(dirname "$dest")"
             curl -fsSL "$ARTWORK_ORIGIN$path" -o "$dest"
           done
-          find dist/client -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' \) -print0 |
+          find dist -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' \) -print0 |
             xargs -0 sed -i \
               -e 's#\(/damex40\)\?/__l5e/#/damex40/__l5e/#g' \
               -e 's#href="/favicon.ico"#href="/damex40/favicon.ico"#g'
 
-      # The build writes the static site to dist/client and the server bundle to
-      # dist/server; GitHub Pages can only serve the static half.
+      # GitHub Pages can only serve static files, so the server bundle that the
+      # build also writes is left behind by the upload step below.
       - name: Mark the site as Jekyll-free
-        run: touch dist/client/.nojekyll
+        run: touch dist/.nojekyll
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -64,7 +76,7 @@ jobs:
       - name: Upload the built site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/client
+          path: dist
 
   deploy:
     needs: build

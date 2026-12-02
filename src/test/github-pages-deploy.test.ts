@@ -22,7 +22,20 @@ describe("GitHub Pages deployment", () => {
   });
 
   it("uploads the built static site folder", () => {
-    expect(workflow).toMatch(/path:\s*dist\/client/);
+    expect(workflow).toMatch(/path:\s*dist\s*$/m);
+    expect(workflow).not.toMatch(/path:\s*dist\/client/);
+  });
+
+  it("normalises dist/client into dist so the site root has index.html", () => {
+    expect(workflow).toContain("if [ -d dist/client ]; then");
+    expect(workflow).toContain("cp -a dist/client/. dist/");
+    expect(workflow).toContain("test -f dist/index.html");
+  });
+
+  it("bundles the artwork from and into the normalised dist folder", () => {
+    expect(workflow).toContain("grep -rho '/__l5e/[^\"]*' dist --include='*.html'");
+    expect(workflow).toContain('dest="dist$path"');
+    expect(workflow).toContain("touch dist/.nojekyll");
   });
 
   it("builds with the Pages flag so the sub-path base applies", () => {
