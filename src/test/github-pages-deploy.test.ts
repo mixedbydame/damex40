@@ -22,23 +22,24 @@ describe("GitHub Pages deployment", () => {
   });
 
   it("uploads the built static site folder", () => {
-    expect(workflow).toMatch(/path:\s*dist\s*$/m);
-    expect(workflow).not.toMatch(/path:\s*dist\/client/);
-  });
-
-  it("normalises dist/client into dist so the site root has index.html", () => {
-    expect(workflow).toContain("if [ -d dist/client ]; then");
-    expect(workflow).toContain("cp -a dist/client/. dist/");
-    expect(workflow).toContain("test -f dist/index.html");
-  });
-
-  it("bundles the artwork from and into the normalised dist folder", () => {
-    expect(workflow).toContain("grep -rho '/__l5e/[^\"]*' dist --include='*.html'");
-    expect(workflow).toContain('dest="dist$path"');
-    expect(workflow).toContain("touch dist/.nojekyll");
+    expect(workflow).toMatch(/path:\s*\.?\/dist\s*$/m);
+    expect(workflow).not.toMatch(/path:\s*\.?\/dist\/client/);
   });
 
   it("builds with the Pages flag so the sub-path base applies", () => {
     expect(workflow).toMatch(/GITHUB_PAGES:\s*"true"/);
+  });
+
+  it("runs only the standard Pages steps, with no post-build shell scripts", () => {
+    expect(workflow).toContain("actions/checkout@");
+    expect(workflow).toContain("oven-sh/setup-bun@");
+    expect(workflow).toContain("bun install");
+    expect(workflow).toContain("bun run build");
+    expect(workflow).toContain("actions/configure-pages@v5");
+    expect(workflow).toContain("actions/upload-pages-artifact@v3");
+    expect(workflow).toContain("actions/deploy-pages@v4");
+    expect(workflow).not.toContain("curl");
+    expect(workflow).not.toContain("sed -i");
+    expect(workflow).not.toContain("cp -a");
   });
 });

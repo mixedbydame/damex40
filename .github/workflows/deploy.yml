@@ -29,46 +29,14 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # GITHUB_PAGES makes vite.config.ts use base "/damex40/" and prerender the
-      # home page, which is what a static host like GitHub Pages needs.
+      # GITHUB_PAGES is what makes vite.config.ts serve the site from the
+      # /damex40/ sub-path and write a real index.html, which is what a static
+      # host like GitHub Pages needs. On Lovable hosting the flag is unset and
+      # the same build is served from the root.
       - name: Build the app for GitHub Pages
         run: bun run build
         env:
           GITHUB_PAGES: "true"
-
-      # Depending on the build environment the static site lands either directly
-      # in dist or in dist/client next to the server bundle in dist/server.
-      # Normalise it so every later step has one site root: dist, with index.html
-      # at its top level. The build fails loudly here if no page was produced.
-      - name: Normalise the static site folder
-        run: |
-          if [ -d dist/client ]; then
-            cp -a dist/client/. dist/
-            rm -rf dist/client
-          fi
-          test -f dist/index.html
-
-      # The invitation artwork is served by Lovable's asset host at /__l5e/...
-      # paths that do not exist on GitHub Pages, so copy the bytes into the site
-      # and point every reference at them under the /damex40/ sub-path.
-      - name: Bundle the invitation artwork into the site
-        env:
-          ARTWORK_ORIGIN: https://damex40.lovable.app
-        run: |
-          grep -rho '/__l5e/[^"]*' dist --include='*.html' | sort -u | while read -r path; do
-            dest="dist$path"
-            mkdir -p "$(dirname "$dest")"
-            curl -fsSL "$ARTWORK_ORIGIN$path" -o "$dest"
-          done
-          find dist -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' \) -print0 |
-            xargs -0 sed -i \
-              -e 's#\(/damex40\)\?/__l5e/#/damex40/__l5e/#g' \
-              -e 's#href="/favicon.ico"#href="/damex40/favicon.ico"#g'
-
-      # GitHub Pages can only serve static files, so the server bundle that the
-      # build also writes is left behind by the upload step below.
-      - name: Mark the site as Jekyll-free
-        run: touch dist/.nojekyll
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -76,7 +44,7 @@ jobs:
       - name: Upload the built site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ./dist
 
   deploy:
     needs: build
