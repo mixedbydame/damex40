@@ -1,4 +1,4 @@
-import base from "@/assets/beach-motion-base.webp.asset.json";
+import base from "@/assets/beach-corrected-motion-base.webp.asset.json";
 import type { BeachKind } from "./beach-motion";
 import asset0 from "@/assets/palm-left-tip.webp.asset.json";
 import asset1 from "@/assets/palm-left-long.webp.asset.json";

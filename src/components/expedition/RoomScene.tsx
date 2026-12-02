@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import beach from "@/assets/dame_hammock_playa_rincon.png.asset.json";
+import beach from "@/assets/dame-hammock-corrected.png.asset.json";
 import { BeachLife } from "./BeachLife";
 import { Button } from "@/components/ui/button";
 
