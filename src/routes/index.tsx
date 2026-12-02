@@ -44,6 +44,18 @@ function Index() {
         />
         </picture>
         <div className="brooklyn-scene">
+          <svg className="room-phone-glow" viewBox="0 0 1024 1024" aria-hidden="true">
+            <defs>
+              <radialGradient id="phone-soft-light">
+                <stop offset="0" className="phone-light-center" />
+                <stop offset="1" className="phone-light-edge" />
+              </radialGradient>
+            </defs>
+            <g className="phone-light-breathe">
+              <ellipse cx="330" cy="365" rx="48" ry="43" fill="url(#phone-soft-light)" />
+              <ellipse cx="277" cy="327" rx="30" ry="38" fill="url(#phone-soft-light)" className="phone-face-spill" />
+            </g>
+          </svg>
           <GuestClock />
           <BeachHotspots scene="room" />
         </div>
