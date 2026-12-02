@@ -1,5 +1,10 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
+import { X, ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { IslandMap } from "./IslandMap";
+import { invitationMonth } from "@/lib/beach-calendar";
 import { PARTY, WAYPOINTS } from "@/lib/party";
 
 type Id = "calendar" | "castle" | "treasure";
@@ -8,6 +13,19 @@ const SPOTS: { id: Id; label: string }[] = [
   { id: "castle", label: "Sandcastle — countdown" },
   { id: "treasure", label: "Treasure map — the route" },
 ];
+const MotionButton = motion.create(Button);
+
+function CalendarMonth({ small = false }: { small?: boolean }) {
+  const month = invitationMonth();
+  return <div className={small ? "calendar-small" : "calendar-month"}>
+    <p className="calendar-heading">JANUARY {month.year}</p>
+    <div className="calendar-grid">
+      {["S", "M", "T", "W", "T", "F", "S"].map((day, index) => <span key={`weekday-${index}`} className="calendar-weekday">{day}</span>)}
+      {Array.from({length: month.firstWeekday}, (_, i) => <span key={`empty-${i}`} />)}
+      {Array.from({length: month.days}, (_, i) => <span key={i} className={i + 1 === month.selectedDay ? "calendar-birthday" : ""}>{i + 1}</span>)}
+    </div>
+  </div>;
+}
 
 function useCountdown() {
   const [now, setNow] = useState<number | null>(null);
@@ -41,73 +59,79 @@ function Schedule({ compact }: { compact?: boolean }) {
 export function BeachHotspots() {
   const [open, setOpen] = useState<Id | null>(null);
   const countdown = useCountdown();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+
+  const show = (id: Id, trigger: HTMLElement) => {
+    triggerRef.current = trigger;
+    setOpen(id);
+  };
 
   useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    if (!open) return;
+    const focusTimer = setTimeout(() => dialogRef.current?.querySelector<HTMLButtonElement>("button")?.focus(), 100);
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key !== "Tab") return;
+      const items = dialogRef.current?.querySelectorAll<HTMLElement>("button, a[href]");
+      const first = items?.[0], last = items?.[items.length - 1];
+      if (e.shiftKey && document.activeElement === first && last) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last && first) { e.preventDefault(); first.focus(); }
+    };
     window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
-  }, []);
+    return () => { clearTimeout(focusTimer); window.removeEventListener("keydown", k); };
+  }, [open]);
 
   return (
-    <LayoutGroup>
+    <MotionConfig reducedMotion="user"><LayoutGroup>
       {/* Calendar painted over the board under the JAN 29 sign */}
       {open !== "calendar" && (
-        <motion.button
+        <MotionButton
+          variant="ghost"
           layoutId="spot-calendar"
           type="button"
           aria-label="Calendar — see the schedule"
-          onClick={() => setOpen("calendar")}
-          className="beach-calendar absolute overflow-hidden rounded-sm bg-note-off p-1 text-left text-ink shadow-md"
+          onClick={(e) => show("calendar", e.currentTarget)}
+          className="beach-calendar absolute block overflow-hidden rounded-none p-0 text-left text-ink"
         >
-          <motion.span layoutId="spot-calendar-title" className="block border-b border-ink/40 text-center font-mono text-[10px] font-bold uppercase">
-            Sat · Jan 29
-          </motion.span>
-          <span className="mt-1 block text-[9px] leading-tight">
-            <Schedule compact />
-          </span>
-        </motion.button>
+          <CalendarMonth small />
+        </MotionButton>
       )}
 
       {SPOTS.map((s) =>
         open === s.id ? null : (
-          <motion.button
+          <MotionButton
+            variant="ghost"
             key={s.id}
             layoutId={`spot-${s.id}`}
             type="button"
             aria-label={s.label}
-            onClick={() => setOpen(s.id)}
-            className={`beach-${s.id} absolute rounded-md bg-transparent outline-hidden focus-visible:ring-4 focus-visible:ring-primary`}
-          />
+            onClick={(e) => show(s.id, e.currentTarget)}
+            className={`beach-${s.id} absolute block rounded-none bg-transparent p-0 outline-hidden hover:bg-transparent focus-visible:ring-4 focus-visible:ring-primary`}
+          >{s.id === "treasure" && <IslandMap compact />}</MotionButton>
         ),
       )}
 
-      <AnimatePresence>
+      {typeof document !== "undefined" && createPortal(<AnimatePresence onExitComplete={() => triggerRef.current?.focus()}>
+        {open && <motion.div key="backdrop" className="fixed inset-0 z-30 bg-ink/60" initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}} onClick={() => setOpen(null)} />}
         {open && (
           <motion.div
-            key="scrim"
-            className="absolute inset-0 bg-ink/40"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setOpen(null)}
-          />
-        )}
-        {open && (
-          <div key={open} className="pointer-events-none absolute inset-0 grid place-items-center">
-          <motion.div
+            key={open}
+            ref={dialogRef}
             layoutId={`spot-${open}`}
             role="dialog"
+            aria-modal="true"
             aria-label={open === "calendar" ? "Schedule" : open === "castle" ? "Countdown" : "Route"}
-            style={{ borderRadius: 12 }}
-            className="pointer-events-auto max-h-[90dvh] w-[min(88vw,420px)] overflow-y-auto bg-note-off p-5 text-ink shadow-hard"
+            transition={{layout: {type: "spring", stiffness: 170, damping: 27}}}
+            className={open === "castle" ? "beach-countdown-dialog fixed left-1/2 top-1/2 z-40 w-[min(88vw,420px)] -translate-x-1/2 -translate-y-1/2 bg-note-off p-6 text-ink" : "beach-portal fixed inset-0 z-40 h-dvh w-full overflow-y-auto bg-card text-ink"}
           >
+            <Button type="button" variant="ghost" size="icon" aria-label="Close" title="Close" className="portal-close" onClick={() => setOpen(null)}><X /></Button>
             {open === "calendar" && (
-              <>
-                <motion.h2 layoutId="spot-calendar-title" className="mb-3 border-b-2 border-ink pb-1 text-center font-mono text-lg font-bold uppercase">
-                  Sat · Jan 29
-                </motion.h2>
-                <Schedule />
-              </>
+              <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: .2}} className="portal-calendar-content">
+                <header><p className="font-mono text-sm uppercase">{PARTY.title}</p><h2 className="mt-2 text-3xl font-bold">Saturday, January 29</h2></header>
+                <CalendarMonth />
+                <div className="portal-schedule"><Schedule /></div>
+              </motion.div>
             )}
             {open === "castle" && (
               <>
@@ -116,26 +140,23 @@ export function BeachHotspots() {
               </>
             )}
             {open === "treasure" && (
-              <>
-                <h2 className="mb-3 font-mono text-sm font-bold uppercase">The route</h2>
-                <ol className="space-y-2">
+              <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: .2}} className="portal-map-content">
+                <header><p className="font-mono text-sm uppercase">Caribbean Sea · Greater Antilles</p><h2 className="mt-2 text-3xl font-bold">Hispaniola</h2></header>
+                <div className="portal-island"><IslandMap /></div>
+                <ol className="grid gap-3 sm:grid-cols-3">
                   {WAYPOINTS.map((w) => (
-                    <li key={w.id}>
-                      <a className="font-bold underline" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${w.lat},${w.lng}`}>
-                        {w.num} · {w.venue} ↗
+                      <li key={w.id} className="border-t border-ink/30 pt-3">
+                        <p className="mb-1 font-mono text-xs">{w.time}</p><a className="inline-flex items-center gap-2 font-bold underline" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${w.lat},${w.lng}`}>
+                          {w.num} · {w.venue} <ExternalLink className="h-3 w-3 shrink-0" />
                       </a>
                     </li>
                   ))}
                 </ol>
-              </>
+              </motion.div>
             )}
-            <button type="button" onClick={() => setOpen(null)} className="mt-4 font-mono text-xs font-bold uppercase underline">
-              Close
-            </button>
           </motion.div>
-          </div>
         )}
-      </AnimatePresence>
-    </LayoutGroup>
+      </AnimatePresence>, document.body)}
+    </LayoutGroup></MotionConfig>
   );
 }

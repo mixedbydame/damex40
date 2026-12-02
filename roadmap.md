@@ -1,5 +1,8 @@
-
-- [ ] Real venue names/addresses (waiting on user)
-- [x] Recompose beach artwork for full-screen phone, tablet and desktop views; retain music and aligned shared-element interactions.
-- [x] Play the uploaded “For You” by Khaid on arrival without ads, with looping playback and an initial-tap fallback for browser restrictions.
-- [x] Animate beach water, waves, palms, plants, balloons and boats independently; verify touch interaction and desktop/mobile rendering.
+- [x] Rebuild beach artwork from Dame's reference photos with improved hammock support, feet, calendar, Hispaniola map and blue speaker.
+- [x] Adapt artwork for full-screen phone, tablet and desktop.
+- [x] Add separately moving environmental layers without deforming Dame or the hammock.
+- [x] Make calendar and island map open with full-screen shared-element zoom transitions.
+- [x] Verify layouts, transitions, motion, audio and absence of glitches.
+- [ ] Character hand-switching and ankle-scratching (requires an authored character rig or approved animation clips).
+- [ ] Real venue names/addresses (waiting on user).
+- [x] Play the uploaded “For You” by Khaid with ad-free looping playback and browser gesture fallback.

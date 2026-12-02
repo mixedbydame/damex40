@@ -177,28 +177,97 @@
   .animate-ping { animation: none; }
 }
 
-/* The artwork and its hotspots share one uniformly scaled coordinate space. */
-.beach-artwork {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: max(100vw, 200dvh);
-  height: max(100dvh, 50vw);
+/* All overlay positions derive from the preserved central square, never the viewport. */
+:root {
+  --chart-sea: oklch(0.87 0.055 208);
+  --chart-haiti: oklch(0.69 0.095 135);
+  --chart-dr: oklch(0.8 0.095 95);
+  --calendar-paper: oklch(0.92 0.04 88);
+  --speaker-led: oklch(0.97 0.025 210);
+  --portal-shadow: 0 5px 20px color-mix(in oklab, var(--ink) 20%, transparent);
 }
-.beach-calendar { left: 76.5%; top: 25%; width: 10%; height: 21%; }
-.beach-castle { left: 77%; top: 70%; width: 13%; height: 24%; }
-.beach-treasure { left: 17%; top: 79%; width: 25%; height: 17%; }
-@media (max-aspect-ratio: 13/10) {
-  .beach-artwork { width: max(100vw, 75dvh); height: max(100dvh, 133.333333vw); }
-  .beach-calendar { left: 84.4%; top: 29.75%; width: 14%; height: 9.6%; }
-  .beach-castle { left: 81%; top: 62%; width: 18%; height: 12.75%; }
-  .beach-treasure { left: 11%; top: 70.25%; width: 33%; height: 11.25%; }
+.beach-artwork { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:max(100vw,200dvh); height:max(100dvh,50vw); }
+.beach-scene { position:absolute; left:25%; top:0; width:50%; height:100%; }
+.beach-calendar { left:84.1%; top:26%; width:9.6%; height:11.4%; transform:rotate(1deg); background:var(--calendar-paper); }
+.beach-calendar:hover { background:var(--calendar-paper); }
+.beach-castle { left:81%; top:75%; width:18%; height:19%; }
+.beach-treasure { left:6%; top:74%; width:52%; height:18%; transform:rotate(5deg); clip-path:polygon(6% 0,96% 2%,100% 98%,0 93%); }
+.calendar-small { height:100%; padding:5%; font-family:Georgia,serif; }
+.calendar-heading { font-size:11px; font-weight:bold; text-align:center; padding-bottom:4%; border-bottom:1px solid var(--wood); }
+.calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; text-align:center; align-items:center; }
+.calendar-small .calendar-grid { height:82%; gap:0; font-size:9px; }
+.calendar-small .calendar-heading { font-size:7px; white-space:normal; }
+.calendar-small .calendar-grid { font-size:6px; }
+.calendar-weekday { color:var(--wood); font-weight:bold; }
+.calendar-birthday { border-radius:50%; background:var(--primary); color:var(--primary-foreground); font-weight:bold; }
+.beach-portal { background-image:radial-gradient(color-mix(in oklab,var(--wood) 8%,transparent) .6px,transparent .6px); background-size:6px 6px; }
+.portal-close { position:absolute; right:max(16px,env(safe-area-inset-right)); top:max(16px,env(safe-area-inset-top)); z-index:2; background:var(--calendar-paper); border-radius:50%; }
+.portal-calendar-content,.portal-map-content { min-height:100%; width:min(100%,1100px); margin:auto; padding:72px 36px 36px; display:flex; flex-direction:column; justify-content:center; gap:28px; }
+.portal-calendar-content { width:min(100%,820px); }
+.calendar-month { width:min(100%,520px); margin:auto; font-family:Georgia,serif; }
+.calendar-month .calendar-heading { font-size:22px; margin-bottom:18px; }
+.calendar-month .calendar-grid { font-size:20px; gap:10px; }
+.calendar-month .calendar-grid>span { aspect-ratio:1; display:grid; place-items:center; }
+.portal-schedule { border-top:1px solid var(--wood); padding-top:20px; }
+.portal-island { width:100%; aspect-ratio:640/290; }
+.island-chart { background:var(--chart-sea); }
+.chart-sea { fill:var(--chart-sea); }
+.chart-grid { stroke:var(--beach-foam); stroke-width:.7; opacity:.4; }
+.chart-haiti { fill:var(--chart-haiti); stroke:var(--wood); stroke-width:1; }
+.chart-dr { fill:var(--chart-dr); stroke:var(--wood); stroke-width:1; }
+.chart-label { fill:var(--ink); font:14px Georgia,serif; }
+.chart-place { fill:var(--ink); font:10px Georgia,serif; }
+.chart-title { fill:var(--ink); font:bold 17px Georgia,serif; }
+.chart-compass { stroke:var(--ink); fill:var(--ink); }
+.chart-pin { fill:var(--primary); stroke:var(--calendar-paper); stroke-width:1.5; }
+.beach-ambient { overflow:visible; }
+.ambient-palm { position:absolute; width:72%; height:auto; transform-origin:50% 50%; }
+.palm-left { left:-29%; top:-59%; }
+.palm-right { left:47%; top:-60%; }
+.ambient-boat { position:absolute; width:11%; height:auto; transform-origin:50% 58%; }
+.boat-one { left:27%; top:20%; }
+.boat-two { left:59%; top:24%; width:8%; }
+.ambient-balloon { position:absolute; height:23%; width:auto; transform-origin:50% 98%; }
+.balloon-one { left:94%; top:44%; }
+.balloon-two { left:100%; top:46%; height:20%; }
+.beach-water { position:absolute; left:8%; top:21%; width:76%; height:20%; overflow:hidden; clip-path:polygon(0 0,100% 0,100% 86%,65% 95%,28% 100%,0 89%); }
+.wave { fill:none; stroke:var(--beach-foam); stroke-width:1.3; opacity:0; animation:shore-wave 10.7s linear infinite; }
+.wave-1 { animation-duration:13.1s; animation-delay:-4.2s; }
+.wave-2 { animation-duration:11.9s; animation-delay:-8.1s; }
+.wave-3 { animation-duration:15.3s; animation-delay:-6.5s; }
+.wave-4 { animation-duration:12.7s; animation-delay:-2.9s; }
+.water-gleam { position:absolute; inset:0; background:repeating-linear-gradient(172deg,transparent 0 19px,var(--beach-reflection) 20px,transparent 21px 35px); opacity:.13; animation:water-light 17s ease-in-out infinite alternate; }
+@keyframes shore-wave { 0% { translate:0 -12px; opacity:0; } 35% { opacity:.2; } 80% { opacity:.12; } 100% { translate:18px 34px; opacity:0; } }
+@keyframes water-light { from { translate:-8px 0; opacity:.06; } to { translate:9px 4px; opacity:.17; } }
+.ambient-paused * { animation-play-state:paused; }
+.speaker-power { position:absolute; left:66%; top:75.1%; width:.6%; height:.28%; border-radius:50%; background:var(--speaker-led); box-shadow:0 0 5px var(--speaker-led); pointer-events:none; }
+@media (max-aspect-ratio:13/10) {
+  .beach-artwork { width:max(100vw,75dvh); height:max(100dvh,133.333333vw); }
+  .beach-scene { left:0; top:12.5%; width:100%; height:75%; }
+  .palm-left { top:-56%; } .palm-right { top:-57%; }
+  .beach-calendar { left:86%; top:26%; width:9%; height:11%; }
+  .beach-treasure { left:4%; top:81%; width:53%; height:20%; }
+  .speaker-power { left:70%; top:80.4%; }
+  .calendar-small .calendar-heading { font-size:6px; }
+  .calendar-small .calendar-grid { font-size:6px; }
+  .balloon-one { left:77%; top:63%; height:18%; }
+  .balloon-two { left:86%; top:62%; height:19%; }
 }
-@media (max-aspect-ratio: 13/20) {
-  .beach-artwork { width: max(100vw, 45dvh); height: max(100dvh, 222.222222vw); }
-  .beach-calendar { left: 82%; top: 32%; width: 17%; height: 10%; }
-  .beach-castle { left: 78%; top: 65%; width: 22%; height: 11%; }
-  .beach-treasure { left: 4%; top: 76%; width: 48%; height: 12%; }
-  .beach-calendar > span:last-child { display: none; }
+@media (max-aspect-ratio:13/20) {
+  .beach-artwork { width:max(100vw,50dvh); height:max(100dvh,200vw); }
+  .beach-scene { left:0; top:25%; width:100%; height:50%; }
+  .palm-left { top:-72%; } .palm-right { top:-73%; }
+  .beach-calendar { left:85.7%; top:30.4%; width:9.4%; height:12.6%; }
+  .beach-treasure { left:4%; top:97%; width:56%; height:21%; }
+  .beach-castle { top:100%; }
+  .speaker-power { left:68%; top:96.5%; }
+  .beach-water { top:23%; height:20%; }
+  .boat-one { top:22%; } .boat-two { top:24%; }
+  .balloon-one { left:74%; top:71%; height:21%; }
+  .balloon-two { left:85%; top:70%; height:22%; }
+  .calendar-small .calendar-heading { font-size:5px; } .calendar-small .calendar-grid { font-size:5px; }
+  .portal-calendar-content,.portal-map-content { padding:68px 20px 24px; gap:24px; }
+  .calendar-month .calendar-grid { font-size:17px; gap:5px; }
+  .portal-calendar-content h2,.portal-map-content h2 { font-size:25px; }
 }
+@media (prefers-reduced-motion:reduce) { .wave,.water-gleam { animation:none; } }

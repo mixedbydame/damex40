@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import phoneBeach from "@/assets/beach-phone.webp.asset.json";
-import tabletBeach from "@/assets/beach-tablet.webp.asset.json";
-import desktopBeach from "@/assets/beach-desktop.webp.asset.json";
+import phoneBeach from "@/assets/beach-phone-v2.webp.asset.json";
+import tabletBeach from "@/assets/beach-tablet-v2.webp.asset.json";
+import desktopBeach from "@/assets/beach-desktop-v2.webp.asset.json";
 import { AdminView } from "@/components/expedition/AdminView";
 import { BeachHotspots } from "@/components/beach/BeachHotspots";
 import { BeachMusic } from "@/components/beach/BeachMusic";
+import { BeachAmbient } from "@/components/beach/BeachAmbient";
 
 export const Route = createFileRoute("/")({
   validateSearch: (s: Record<string, unknown>): { admin?: boolean } =>
@@ -40,7 +41,11 @@ function Index() {
           draggable={false}
         />
         </picture>
-        <BeachHotspots />
+        <div className="beach-scene">
+          <BeachAmbient />
+          <span className="speaker-power" aria-hidden="true" />
+          <BeachHotspots />
+        </div>
       </div>
       <BeachMusic />
     </main>
