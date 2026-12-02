@@ -15,4 +15,6 @@
 - [x] Replace generated calendar numbers with a single accurately positioned SVG print.
 - [x] Verify all screen sizes, transitions, clock and calendar dates.
 - [x] Include the three original room pictures in the repository and verify self-hosted loading across screen sizes.
-- [ ] Real venue names/addresses (waiting on user).
+- [ ] Exact meeting locations and day details (waiting on user).
+
+- [x] Update the calendar with January 26 Boat day, January 28 OcoaBay Wine tour/day, and January 29 Birthday Celebration; verify day selection.

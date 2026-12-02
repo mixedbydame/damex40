@@ -25,6 +25,23 @@ export const PARTY = {
   day: 29,
 };
 
+export type CelebrationDay = {
+  day: number;
+  date: string;
+  weekday: string;
+  title: string;
+  venue: string | null;
+  time: string | null;
+  meetingPoint: string | null;
+  mapsUrl?: string;
+};
+
+export const CELEBRATION_DAYS: CelebrationDay[] = [
+  { day: 26, date: "2028-01-26", weekday: "Wednesday", title: "Boat day", venue: null, time: null, meetingPoint: null },
+  { day: 28, date: "2028-01-28", weekday: "Friday", title: "OcoaBay Wine tour/day", venue: "OcoaBay", time: null, meetingPoint: null },
+  { day: 29, date: "2028-01-29", weekday: "Saturday", title: "Birthday Celebration", venue: null, time: null, meetingPoint: null },
+];
+
 export const WAYPOINTS: Waypoint[] = [
   {
     id: "w1",

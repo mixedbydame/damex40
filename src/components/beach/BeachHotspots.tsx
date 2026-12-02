@@ -4,8 +4,9 @@ import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react
 import { X, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { IslandMap } from "./IslandMap";
+import { CalendarSchedule } from "./CalendarSchedule";
 import { invitationMonth } from "@/lib/beach-calendar";
-import { PARTY, WAYPOINTS } from "@/lib/party";
+import { CELEBRATION_DAYS, PARTY, WAYPOINTS } from "@/lib/party";
 
 type Id = "calendar" | "castle" | "treasure";
 
@@ -15,7 +16,7 @@ const SPOTS: { id: Id; label: string }[] = [
 ];
 const MotionButton = motion.create(Button);
 
-function CalendarMonth({ small = false, illustrated = false }: { small?: boolean; illustrated?: boolean }) {
+function CalendarMonth({ small = false, illustrated = false, selectedDay, onSelect }: { small?: boolean; illustrated?: boolean; selectedDay?: number; onSelect?: (day: number) => void }) {
   const month = invitationMonth();
   if (illustrated) return <svg className="room-calendar-print" viewBox="0 0 120 160" preserveAspectRatio="none" aria-hidden="true">
     <defs><filter id="calendar-letterpress"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" seed="29" result="grain" /><feDisplacementMap in="SourceGraphic" in2="grain" scale=".35" xChannelSelector="R" yChannelSelector="G" /></filter></defs>
@@ -35,7 +36,12 @@ function CalendarMonth({ small = false, illustrated = false }: { small?: boolean
     <div className="calendar-grid">
       {["S", "M", "T", "W", "T", "F", "S"].map((day, index) => <span key={`weekday-${index}`} className="calendar-weekday">{day}</span>)}
       {Array.from({length: month.firstWeekday}, (_, i) => <span key={`empty-${i}`} />)}
-      {Array.from({length: month.days}, (_, i) => <span key={i} className={i + 1 === month.selectedDay ? "calendar-birthday" : ""}>{i + 1}</span>)}
+      {Array.from({length: month.days}, (_, i) => {
+        const day = i + 1;
+        const event = CELEBRATION_DAYS.find(event => event.day === day);
+        if (!small && event && onSelect) return <Button key={day} variant="ghost" className={`aspect-square h-auto w-full rounded-full p-0 text-inherit ${day === month.selectedDay ? "calendar-birthday" : "bg-note-off font-bold"} ${day === selectedDay ? "ring-2 ring-primary ring-offset-2 ring-offset-card" : ""}`} aria-label={`January ${day} — ${event.title}`} aria-pressed={day === selectedDay} onClick={() => onSelect(day)}>{day}</Button>;
+        return <span key={day} className={day === month.selectedDay ? "calendar-birthday" : ""}>{day}</span>;
+      })}
     </div>
   </div>;
 }
@@ -53,24 +59,9 @@ function useCountdown() {
   return `${Math.floor(diff / 86_400_000)} days, ${Math.floor((diff % 86_400_000) / 3_600_000)} hours to go`;
 }
 
-function Schedule({ compact }: { compact?: boolean }) {
-  return (
-    <ol className={compact ? "space-y-[3%]" : "space-y-3"}>
-      {WAYPOINTS.map((w) => (
-        <li key={w.id} className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
-          <span className="font-mono font-bold">{w.time}</span>
-          <span className="min-w-0">
-            <span className="block truncate font-bold">{w.name}</span>
-            {!compact && <span className="block text-sm">{w.venue} · {w.dress}</span>}
-          </span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" }) {
   const [open, setOpen] = useState<Id | null>(null);
+  const [selectedDay, setSelectedDay] = useState(26);
   const countdown = useCountdown();
   const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -141,9 +132,9 @@ export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" })
             <Button type="button" variant="ghost" size="icon" aria-label="Close" title="Close" className="portal-close" onClick={() => setOpen(null)}><X /></Button>
             {open === "calendar" && (
               <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: .2}} className="portal-calendar-content">
-                <header><p className="font-mono text-sm uppercase">{PARTY.title}</p><h2 className="mt-2 text-3xl font-bold">Saturday, January 29</h2></header>
-                <CalendarMonth />
-                <div className="portal-schedule"><Schedule /></div>
+                <header><p className="font-mono text-sm uppercase">Dame's 40th</p><h2 className="mt-2 text-3xl font-bold">January 26–29, 2028</h2></header>
+                <CalendarMonth selectedDay={selectedDay} onSelect={setSelectedDay} />
+                <CalendarSchedule selectedDay={selectedDay} onSelect={setSelectedDay} />
               </motion.div>
             )}
             {open === "castle" && (
