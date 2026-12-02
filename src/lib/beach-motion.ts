@@ -13,27 +13,27 @@ export function beachPose(kind: BeachKind, seconds: number, phase: number) {
   const wind = beachWind(seconds, phase);
   if (kind === "boat") {
     return {
-      x: Math.sin(seconds * (0.19 + phase * 0.013) + phase) * 2.6,
-      y: Math.sin(seconds * (1.08 + phase * 0.041) + phase) * 1.65 + wind * 0.45,
-      angle: Math.sin(seconds * (0.87 + phase * 0.027) + phase * 1.3) * 0.018,
+      x: Math.sin(seconds * (0.19 + phase * 0.013) + phase) * 5.8,
+      y: Math.sin(seconds * (1.08 + phase * 0.041) + phase) * 3.5 + wind * 0.8,
+      angle: Math.sin(seconds * (0.87 + phase * 0.027) + phase * 1.3) * 0.035,
       bend: 0,
     };
   }
   if (kind === "balloon") {
     return {
-      x: wind * 2.3,
-      y: Math.sin(seconds * (0.71 + phase * 0.033) + phase * 1.7) * 1.5,
-      angle: beachWind(seconds - 0.7, phase) * 0.045,
+      x: wind * 6,
+      y: Math.sin(seconds * (0.71 + phase * 0.033) + phase * 1.7) * 3,
+      angle: beachWind(seconds - 0.7, phase) * 0.09,
       bend: 0,
     };
   }
-  return { x: 0, y: 0, angle: wind * (kind === "palm" ? 0.009 : 0.005), bend: wind * (kind === "palm" ? 5.8 : 3.7) };
+  return { x: 0, y: 0, angle: wind * (kind === "palm" ? 0.023 : 0.012), bend: wind * (kind === "palm" ? 16 : 9) };
 }
 
 export function waterDisplacement(seconds: number, x: number, y: number) {
   const depth = Math.max(0, Math.min(1, (y - 300) / 200));
   return {
-    x: Math.sin(y * 0.065 - seconds * 0.83 + x * 0.007) * (0.5 + depth * 1.1),
-    y: Math.sin(x * 0.026 + seconds * 0.67 + y * 0.04) * (0.35 + depth * 1.3),
+    x: Math.sin(y * 0.065 - seconds * 0.83 + x * 0.007) * (0.9 + depth * 2.1),
+    y: Math.sin(x * 0.026 + seconds * 0.67 + y * 0.04) * (0.6 + depth * 2.3),
   };
 }

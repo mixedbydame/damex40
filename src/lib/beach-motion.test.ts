@@ -11,7 +11,7 @@ describe("independent natural beach motion", () => {
   it("all three balloons have independent, bounded motion", () => {
     const poses = [0.9, 3.5, 5.4].map(phase => beachPose("balloon", 12, phase));
     expect(new Set(poses.map(pose => pose.angle)).size).toBe(3);
-    for (const pose of poses) expect(Math.abs(pose.angle)).toBeLessThanOrEqual(0.045);
+    for (const pose of poses) expect(Math.abs(pose.angle)).toBeLessThanOrEqual(0.09);
   });
   it("the two boats do not bob and rock in lockstep", () => {
     const left = beachPose("boat", 7, 1.1);

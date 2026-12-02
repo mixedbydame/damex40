@@ -1,4 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { beachBaseUrl, beachLayers } from "@/lib/beach-layers";
 import { beachPose, waterDisplacement } from "@/lib/beach-motion";
 
@@ -35,6 +37,9 @@ function loadImage(url: string) {
 
 export function BeachLife() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const overrideRef = useRef<boolean | null>(null);
+  const [playing, setPlaying] = useState(true);
+  const preferenceRef = useRef<(() => void) | null>(null);
   useEffect(() => {
     const canvas = canvasRef.current;
     const parent = canvas?.parentElement;
@@ -59,11 +64,20 @@ export function BeachLife() {
     observer.observe(parent);
     const onVisibility = () => { last = 0; };
     document.addEventListener("visibilitychange", onVisibility);
-    const onPreference = () => { canvas.style.opacity = reduce.matches ? "0" : ready ? "1" : "0"; };
+    const isPlaying = () => overrideRef.current ?? !reduce.matches;
+    const onPreference = () => {
+      const active = isPlaying();
+      setPlaying(active);
+      canvas.dataset["paused"] = String(!active);
+      // Pausing freezes the current frame rather than hiding the animation.
+      canvas.style.opacity = ready && (active || overrideRef.current === false) ? "1" : "0";
+    };
+    preferenceRef.current = onPreference;
+    onPreference();
     reduce.addEventListener("change", onPreference);
 
     const disturb = (event: PointerEvent) => {
-      if (reduce.matches || !ready) return;
+      if (!isPlaying() || !ready) return;
       const rect = parent.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width * SIZE;
       const y = (event.clientY - rect.top) / rect.height * SIZE;
@@ -99,7 +113,7 @@ export function BeachLife() {
         const draw = (stamp: number) => {
           if (disposed) return;
           frame = requestAnimationFrame(draw);
-          if (!visible || document.hidden || reduce.matches) { last = 0; return; }
+          if (!visible || document.hidden || !isPlaying()) { last = 0; return; }
           if (last && stamp - last < 32) return;
           time += last ? Math.min(0.08, (stamp - last) / 1000) : 0;
           last = stamp;
@@ -121,7 +135,7 @@ export function BeachLife() {
           for (let n = 0; n < 7; n++) {
             const cycle = (time * (0.071 + n * 0.0017) + n * 0.147) % 1;
             const y = 317 + cycle * 182;
-            const opacity = Math.sin(cycle * Math.PI) * (0.07 + cycle * 0.16);
+            const opacity = Math.sin(cycle * Math.PI) * (0.11 + cycle * 0.23);
             ctx.beginPath();
             for (let x = 0; x < 860; x += 8) {
               const waveY = y + Math.sin(x * 0.012 + n * 2.1 + time * 0.2) * (3 + cycle * 5) + x * x * 0.000038;
@@ -199,8 +213,22 @@ export function BeachLife() {
       document.removeEventListener("visibilitychange", onVisibility);
       parent.removeEventListener("pointermove", disturb);
       parent.removeEventListener("pointerdown", disturb);
+      preferenceRef.current = null;
     };
   }, []);
 
-  return <canvas ref={canvasRef} width={SIZE} height={SIZE} aria-hidden="true" data-beach-life="true" className="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500" />;
+  return <>
+    <canvas ref={canvasRef} width={SIZE} height={SIZE} aria-hidden="true" data-beach-life="true" className="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500" />
+    <Button
+      variant="outline"
+      size="icon"
+      aria-label={playing ? "Pause beach animation" : "Play beach animation"}
+      title={playing ? "Pause beach animation" : "Play beach animation"}
+      className="absolute bottom-3 right-3 z-10 bg-card/90"
+      onClick={() => {
+        overrideRef.current = !playing;
+        preferenceRef.current?.();
+      }}
+    >{playing ? <Pause /> : <Play />}</Button>
+  </>;
 }
