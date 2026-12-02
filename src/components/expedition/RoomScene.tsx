@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import room from "@/assets/dame_room_window.webp.asset.json";
 import { WindowView } from "./WindowView";
+import { RoomBase, RoomLife } from "./RoomLife";
 
 type Spot = { id: string; label: string; x: number; y: number; w: number; h: number; action: () => void };
 
@@ -40,7 +40,8 @@ export function RoomScene({ onGo, onRsvp }: { onGo: (id: "itinerary" | "map" | "
         <div className="absolute" style={{ left: "2.5%", top: 0, width: "30%", height: "69.5%" }}>
           <WindowView />
         </div>
-        <img src={room.url} alt="Illustration of Dame relaxing on a sofa by a tall window, planning his 40th birthday expedition" fetchPriority="high" className="relative h-full w-full object-cover" />
+        <RoomBase />
+        <RoomLife />
         <ClockHands />
         <PhoneGlow />
         {spots.map((s) => (
