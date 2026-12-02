@@ -44,7 +44,9 @@ jobs:
       - name: Upload the built site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          # TanStack Start writes index.html and browser assets here;
+          # uploading dist would leave the homepage nested under client/.
+          path: ./dist/client
 
   deploy:
     needs: build

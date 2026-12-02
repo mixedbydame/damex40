@@ -22,8 +22,8 @@ describe("GitHub Pages deployment", () => {
   });
 
   it("uploads the built static site folder", () => {
-    expect(workflow).toMatch(/path:\s*\.?\/dist\s*$/m);
-    expect(workflow).not.toMatch(/path:\s*\.?\/dist\/client/);
+    expect(workflow).toMatch(/path:\s*\.\/dist\/client\s*$/m);
+    expect(workflow).not.toMatch(/path:\s*\.?\/dist\s*$/m);
   });
 
   it("builds with the Pages flag so the sub-path base applies", () => {
