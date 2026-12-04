@@ -3,9 +3,13 @@ import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { WAYPOINTS } from "@/lib/party";
 import { getAdminRsvps } from "@/lib/rsvp.functions";
+import { Button } from "@/components/ui/button";
+import { FaceRefinement } from "@/components/host/FaceRefinement";
+import { Camera, ClipboardList, Download } from "lucide-react";
 
 export function AdminView() {
   const [code, setCode] = useState("");
+  const [tab, setTab] = useState<"rsvps" | "face">("rsvps");
   const load = useServerFn(getAdminRsvps);
   const m = useMutation({ mutationFn: load });
   const rows = m.data?.ok ? m.data.rows : null;
@@ -27,18 +31,25 @@ export function AdminView() {
   };
   return (
     <main className="mx-auto max-w-5xl p-4 sm:p-8">
-      <h1 className="mb-4 text-2xl font-bold uppercase">Host Log · RSVPs</h1>
+      <h1 className="mb-4 text-2xl font-bold">Dame’s 40th · Host</h1>
       {!rows ? (
         <form className="tactile grid max-w-sm gap-3 bg-card p-4" onSubmit={(e) => { e.preventDefault(); m.mutate({ data: { passcode: code } }); }}>
           <label className="grid gap-1 text-sm font-bold">
             Host passcode
             <input type="password" value={code} onChange={(e) => setCode(e.target.value)} className="tactile bg-background px-3 py-2" />
           </label>
-          <button className="tactile bg-primary px-4 py-2 font-bold text-primary-foreground" disabled={m.isPending}>Open log</button>
+          <Button type="submit" disabled={m.isPending}>Open host tools</Button>
           {m.data && !m.data.ok && <p className="text-sm text-destructive">That passcode didn't match.</p>}
+          {m.isError && <p role="alert" className="text-sm text-destructive">Could not open host tools. Please try again.</p>}
         </form>
       ) : (
         <>
+          <div className="flex flex-wrap gap-2" aria-label="Host tools">
+            <Button variant={tab === "rsvps" ? "secondary" : "outline"} aria-pressed={tab === "rsvps"} onClick={() => setTab("rsvps")}><ClipboardList className="size-4"/>RSVPs</Button>
+            <Button variant={tab === "face" ? "secondary" : "outline"} aria-pressed={tab === "face"} onClick={() => setTab("face")}><Camera className="size-4"/>Portrait studio</Button>
+            <Button variant="ghost" className="ml-auto" asChild><a href={import.meta.env.BASE_URL}>View invitation</a></Button>
+          </div>
+          {tab === "face" ? (import.meta.env.BASE_URL === "/damex40/" ? <p className="mt-6">Portrait edits are available on the Lovable-hosted invitation, not the GitHub Pages copy.</p> : <FaceRefinement passcode={code}/>) : <div className="mt-6">
           <div className="mb-4 flex flex-wrap gap-3">
             {WAYPOINTS.map((w) => (
               <div key={w.id} className="tactile bg-note-on px-3 py-2">
@@ -46,7 +57,7 @@ export function AdminView() {
                 <p className="font-mono text-xl font-bold">{rows.filter((r) => r.waypoints.includes(w.id)).reduce((a, r) => a + 1 + r.plus_ones, 0)}</p>
               </div>
             ))}
-            <button onClick={csv} className="tactile ml-auto self-center bg-primary px-4 py-2 font-bold text-primary-foreground">Export CSV</button>
+            <Button onClick={csv} className="ml-auto self-center"><Download className="size-4"/>Export CSV</Button>
           </div>
           <div className="tactile overflow-x-auto bg-card">
             <table className="w-full text-left text-sm">
@@ -67,6 +78,7 @@ export function AdminView() {
               </tbody>
             </table>
           </div>
+          </div>}
         </>
       )}
     </main>

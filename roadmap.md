@@ -23,3 +23,4 @@
 - [x] Modernize calendar with a blurred translucent room backdrop, preserving readability and no scrolling.
 - [x] Restore all three original room compositions; remove the rejected skin smoothing.
 - [x] Add overlay-only window light, intermittent face glow and coffee steam; verify all screen shapes without changing the photos.
+- [x] Add host-only reference uploads and AI face refinement with pixel-preserving previews, apply/restore, and end-to-end verification.

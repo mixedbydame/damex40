@@ -52,8 +52,8 @@ export const submitRsvp = createServerFn({ method: "POST" })
 export const getAdminRsvps = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ passcode: z.string().min(1).max(200) }).parse(d))
   .handler(async ({ data }) => {
-    const expected = process.env["HOST_PASSCODE"];
-    if (!expected || data.passcode !== expected) return { ok: false as const, rows: [] };
+    const { hostPasscodeMatches } = await import("./host-access.server");
+    if (!hostPasscodeMatches(data.passcode, process.env["HOST_PASSCODE"])) return { ok: false as const, rows: [] };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: rows, error } = await supabaseAdmin
       .from("rsvps")

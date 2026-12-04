@@ -8,6 +8,20 @@
       "when": 1796171165047,
       "tag": "0000_create_rsvps",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796354250478,
+      "tag": "0001_host_face_refinement",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796354330027,
+      "tag": "0002_atomic_face_publication",
+      "breakpoints": true
     }
   ]
 }

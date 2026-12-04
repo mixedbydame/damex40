@@ -10,33 +10,59 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicFaceRefineRouteImport } from './routes/api/public/face-refine'
+import { Route as ApiPublicRoomArtworkVariantRouteImport } from './routes/api/public/room-artwork.$variant'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFaceRefineRoute = ApiPublicFaceRefineRouteImport.update({
+  id: '/api/public/face-refine',
+  path: '/api/public/face-refine',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRoomArtworkVariantRoute =
+  ApiPublicRoomArtworkVariantRouteImport.update({
+    id: '/api/public/room-artwork/$variant',
+    path: '/api/public/room-artwork/$variant',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/face-refine': typeof ApiPublicFaceRefineRoute
+  '/api/public/room-artwork/$variant': typeof ApiPublicRoomArtworkVariantRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/face-refine': typeof ApiPublicFaceRefineRoute
+  '/api/public/room-artwork/$variant': typeof ApiPublicRoomArtworkVariantRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/face-refine': typeof ApiPublicFaceRefineRoute
+  '/api/public/room-artwork/$variant': typeof ApiPublicRoomArtworkVariantRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/api/public/face-refine' | '/api/public/room-artwork/$variant'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/api/public/face-refine' | '/api/public/room-artwork/$variant'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/face-refine'
+    | '/api/public/room-artwork/$variant'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicFaceRefineRoute: typeof ApiPublicFaceRefineRoute
+  ApiPublicRoomArtworkVariantRoute: typeof ApiPublicRoomArtworkVariantRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +74,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/face-refine': {
+      id: '/api/public/face-refine'
+      path: '/api/public/face-refine'
+      fullPath: '/api/public/face-refine'
+      preLoaderRoute: typeof ApiPublicFaceRefineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/room-artwork/$variant': {
+      id: '/api/public/room-artwork/$variant'
+      path: '/api/public/room-artwork/$variant'
+      fullPath: '/api/public/room-artwork/$variant'
+      preLoaderRoute: typeof ApiPublicRoomArtworkVariantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicFaceRefineRoute: ApiPublicFaceRefineRoute,
+  ApiPublicRoomArtworkVariantRoute: ApiPublicRoomArtworkVariantRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -14,6 +14,70 @@ export type Database = {
   }
   public: {
     Tables: {
+      face_edits: {
+        Row: {
+          created_at: string
+          error: string | null
+          id: string
+          result_path: string | null
+          source_hash: string
+          source_path: string
+          status: string
+          variant: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          error?: string | null
+          id?: string
+          result_path?: string | null
+          source_hash: string
+          source_path: string
+          status?: string
+          variant: string
+        }
+        Update: {
+          created_at?: string
+          error?: string | null
+          id?: string
+          result_path?: string | null
+          source_hash?: string
+          source_path?: string
+          status?: string
+          variant?: string
+        }
+        Relationships: []
+      }
+      room_artwork_publication: {
+        Row: {
+          edit_id: string | null
+          path: string
+          updated_at: string
+          variant: string
+        }
+        ComputedFields: never
+        Insert: {
+          edit_id?: string | null
+          path: string
+          updated_at?: string
+          variant: string
+        }
+        Update: {
+          edit_id?: string | null
+          path?: string
+          updated_at?: string
+          variant?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "room_artwork_publication_edit_id_fkey"
+            columns: ["edit_id"]
+            isOneToOne: false
+            referencedRelation: "face_edits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       rsvps: {
         Row: {
           created_at: string
@@ -50,7 +114,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      apply_face_edit: { Args: { p_id: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
