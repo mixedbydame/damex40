@@ -1,3 +1,4 @@
+- [x] Show the visitor's current month/year on arrival, allow browsing ahead, and verify scroll-free date selection.
 - [x] Reframe the invitation around shared life events, remove 40th branding, and highlight scheduled dates equally.
 - [x] Replace uploaded audio with the requested Spotify playlist and verify the player.
 - [x] Explain Spotify Liked Songs privacy and public playlist playback limitations.

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
-import { X, ExternalLink } from "lucide-react";
+import { X, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { IslandMap } from "./IslandMap";
 import { CalendarSchedule } from "./CalendarSchedule";
-import { invitationMonth } from "@/lib/beach-calendar";
-import { CELEBRATION_DAYS, PARTY, WAYPOINTS } from "@/lib/party";
+import { currentCalendarMonth, invitationMonth, selectedCalendarEvent, shiftCalendarMonth } from "@/lib/beach-calendar";
+import { PARTY, WAYPOINTS } from "@/lib/party";
 
 type Id = "calendar" | "castle" | "treasure";
 
@@ -16,30 +16,32 @@ const SPOTS: { id: Id; label: string }[] = [
 ];
 const MotionButton = motion.create(Button);
 
-function CalendarMonth({ small = false, illustrated = false, selectedDay, onSelect }: { small?: boolean; illustrated?: boolean; selectedDay?: number; onSelect?: (day: number) => void }) {
-  const month = invitationMonth();
+function CalendarMonth({ value, small = false, illustrated = false, selectedDay, onSelect }: { value: { year: number; month: number }; small?: boolean; illustrated?: boolean; selectedDay?: number; onSelect?: (day: number) => void }) {
+  const month = invitationMonth(value.year, value.month);
+  const monthName = new Date(value.year, value.month, 1).toLocaleDateString("en-US", { month: "long" });
+  const label = `${monthName} ${value.year}`;
   if (illustrated) return <svg className="room-calendar-print" viewBox="0 0 120 160" preserveAspectRatio="none" aria-hidden="true">
     <defs><filter id="calendar-letterpress"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" seed="29" result="grain" /><feDisplacementMap in="SourceGraphic" in2="grain" scale=".35" xChannelSelector="R" yChannelSelector="G" /></filter></defs>
     <g filter="url(#calendar-letterpress)">
-    <text x="60" y="19" textAnchor="middle" className="room-calendar-title">JANUARY {month.year}</text>
+    <text x="60" y="19" textAnchor="middle" className="room-calendar-title">{label.toUpperCase()}</text>
     <path d="M6 27H114" className="room-calendar-rule" />
     {["S", "M", "T", "W", "T", "F", "S"].map((day, i) => <text key={i} x={13 + i * 15.6} y="40" textAnchor="middle" className="room-calendar-weekday">{day}</text>)}
     {Array.from({ length: month.days }, (_, i) => {
       const index = month.firstWeekday + i;
       const x = 13 + index % 7 * 15.6, y = 57 + Math.floor(index / 7) * 17;
-      return <g key={i}>{CELEBRATION_DAYS.some(event => event.day === i + 1) && <ellipse cx={x} cy={y - 2.5} rx="6.8" ry="6.8" className="room-calendar-circle" />}<text x={x} y={y} textAnchor="middle" className="room-calendar-day">{i + 1}</text></g>;
+      return <g key={i}>{selectedCalendarEvent(i + 1, value.year, value.month) && <ellipse cx={x} cy={y - 2.5} rx="6.8" ry="6.8" className="room-calendar-circle" />}<text x={x} y={y} textAnchor="middle" className="room-calendar-day">{i + 1}</text></g>;
     })}
     </g>
   </svg>;
   return <div className={small ? "calendar-small" : "calendar-month"}>
-    <p className="calendar-heading">JANUARY {month.year}</p>
+    <p className="calendar-heading">{label.toUpperCase()}</p>
     <div className="calendar-grid">
       {["S", "M", "T", "W", "T", "F", "S"].map((day, index) => <span key={`weekday-${index}`} className="calendar-weekday">{day}</span>)}
       {Array.from({length: month.firstWeekday}, (_, i) => <span key={`empty-${i}`} />)}
       {Array.from({length: month.days}, (_, i) => {
         const day = i + 1;
-        const event = CELEBRATION_DAYS.find(event => event.day === day);
-        if (!small && event && onSelect) return <Button key={day} variant="ghost" className={`aspect-square h-auto w-full rounded-full p-0 text-inherit calendar-event ${day === selectedDay ? "ring-2 ring-primary ring-offset-2 ring-offset-card" : ""}`} aria-label={`January ${day} — ${event.title}`} aria-pressed={day === selectedDay} onClick={() => onSelect(day)}>{day}</Button>;
+        const event = selectedCalendarEvent(day, value.year, value.month);
+        if (!small && onSelect) return <Button key={day} variant="ghost" className={`aspect-square h-auto w-full rounded-full p-0 text-inherit ${event ? "calendar-event" : ""} ${day === selectedDay ? "ring-2 ring-primary ring-offset-2 ring-offset-card" : ""}`} aria-label={`${monthName} ${day}, ${value.year}${event ? ` — ${event.title}` : ""}`} aria-pressed={day === selectedDay} onClick={() => onSelect(day)}>{day}</Button>;
         return <span key={day} className={event ? "calendar-event" : ""}>{day}</span>;
       })}
     </div>
@@ -62,13 +64,25 @@ function useCountdown() {
 export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" }) {
   const [open, setOpen] = useState<Id | null>(null);
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
+  const [visitorMonth, setVisitorMonth] = useState<{ year: number; month: number } | null>(null);
+  const [displayedMonth, setDisplayedMonth] = useState<{ year: number; month: number } | null>(null);
+  useEffect(() => {
+    const current = currentCalendarMonth(new Date());
+    setVisitorMonth(current);
+    setDisplayedMonth(current);
+  }, []);
   const countdown = useCountdown();
   const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
   const show = (id: Id, trigger: HTMLElement) => {
     triggerRef.current = trigger;
-    if (id === "calendar") setSelectedDay(null);
+    if (id === "calendar") {
+      const current = currentCalendarMonth(new Date());
+      setVisitorMonth(current);
+      setDisplayedMonth(current);
+      setSelectedDay(null);
+    }
     setOpen(id);
   };
 
@@ -99,7 +113,7 @@ export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" })
           onClick={(e) => show("calendar", e.currentTarget)}
           className="beach-calendar absolute block overflow-hidden rounded-none p-0 text-left text-ink"
         >
-          <CalendarMonth small illustrated={scene === "room"} />
+          {visitorMonth && <CalendarMonth value={visitorMonth} small illustrated={scene === "room"} />}
         </MotionButton>
       )}
 
@@ -131,12 +145,17 @@ export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" })
             className={open === "castle" ? "beach-countdown-dialog fixed left-1/2 top-1/2 z-40 w-[min(88vw,420px)] -translate-x-1/2 -translate-y-1/2 bg-note-off p-6 text-ink" : `beach-portal fixed inset-0 z-40 h-dvh w-full overflow-hidden text-ink ${open === "calendar" ? "calendar-glass" : "bg-card"}`}
           >
             <Button type="button" variant="ghost" size="icon" aria-label="Close" title="Close" className="portal-close" onClick={() => setOpen(null)}><X /></Button>
-            {open === "calendar" && (
+            {open === "calendar" && displayedMonth && (
               <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: .2}} className="portal-calendar-content">
                 {selectedDay === null ? <>
-                  <header><p className="font-mono text-sm uppercase">Life, shared · Join Dame</p><h2 className="mt-2 text-3xl font-bold">January 2028</h2><p className="mt-2 text-sm text-muted-foreground">Family and friends, join me for the moments you can. Choose a date to see what's planned.</p></header>
-                  <CalendarMonth onSelect={setSelectedDay} />
-                </> : <CalendarSchedule selectedDay={selectedDay} onBack={() => setSelectedDay(null)} />}
+                  <header><p className="font-mono text-sm uppercase">Life, shared · Join Dame</p><h2 className="mt-2 text-3xl font-bold" aria-live="polite">{new Date(displayedMonth.year, displayedMonth.month, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" })}</h2><p className="mt-2 text-sm text-muted-foreground">Family and friends, join me for the moments you can. Browse ahead and choose a date to see what's planned.</p></header>
+                  <nav aria-label="Calendar months" className="flex shrink-0 items-center justify-between gap-2">
+                    <Button variant="ghost" size="icon" aria-label="Previous month" onClick={() => setDisplayedMonth(shiftCalendarMonth(displayedMonth, -1))}><ChevronLeft /></Button>
+                    <Button variant="ghost" onClick={() => setDisplayedMonth(currentCalendarMonth(new Date()))}>Current month</Button>
+                    <Button variant="ghost" size="icon" aria-label="Next month" onClick={() => setDisplayedMonth(shiftCalendarMonth(displayedMonth, 1))}><ChevronRight /></Button>
+                  </nav>
+                  <CalendarMonth value={displayedMonth} onSelect={setSelectedDay} />
+                </> : <CalendarSchedule selectedDay={selectedDay} year={displayedMonth.year} month={displayedMonth.month} onBack={() => setSelectedDay(null)} />}
               </motion.div>
             )}
             {open === "castle" && (

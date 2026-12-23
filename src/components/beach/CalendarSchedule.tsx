@@ -2,9 +2,14 @@ import { Anchor, ArrowLeft, Clock, ExternalLink, MapPin, PartyPopper, Wine } fro
 import { Button } from "@/components/ui/button";
 import { selectedCalendarEvent } from "@/lib/beach-calendar";
 
-export function CalendarSchedule({ selectedDay, onBack }: { selectedDay: number; onBack: () => void }) {
-  const event = selectedCalendarEvent(selectedDay);
-  if (!event) return null;
+export function CalendarSchedule({ selectedDay, year, month, onBack }: { selectedDay: number; year: number; month: number; onBack: () => void }) {
+  const event = selectedCalendarEvent(selectedDay, year, month);
+  const dateLabel = new Date(year, month, selectedDay).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  if (!event) return <section className="calendar-day-detail" aria-labelledby="selected-day-title">
+    <Button variant="ghost" className="mb-5 w-fit gap-2 px-0" onClick={onBack}><ArrowLeft />Calendar</Button>
+    <h2 id="selected-day-title" className="text-2xl font-bold">{dateLabel}</h2>
+    <p className="mt-4 text-muted-foreground">No events planned for this date yet.</p>
+  </section>;
   const Icon = event.day === 26 ? Anchor : event.day === 28 ? Wine : PartyPopper;
   return <section className="calendar-day-detail" aria-labelledby="selected-day-title">
     <Button variant="ghost" className="mb-5 w-fit gap-2 px-0" onClick={onBack}><ArrowLeft />Calendar</Button>
