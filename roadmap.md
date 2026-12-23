@@ -1,3 +1,4 @@
+- [x] Shared calendars (Family, Friends, Everyone): invitation codes, per-guest limits, join / request to join / invite Dame, add-to-calendar buttons, host management; verify on all screen sizes.
 - [x] Show the visitor's current month/year on arrival, allow browsing ahead, and verify scroll-free date selection.
 - [x] Reframe the invitation around shared life events, remove 40th branding, and highlight scheduled dates equally.
 - [x] Replace uploaded audio with the requested Spotify playlist and verify the player.

@@ -14,6 +14,126 @@ export type Database = {
   }
   public: {
     Tables: {
+      calendar_events: {
+        Row: {
+          calendar_id: string
+          created_at: string
+          event_date: string
+          id: string
+          maps_url: string | null
+          meeting_point: string | null
+          note: string | null
+          proposed_by: string | null
+          status: string
+          time_text: string | null
+          title: string
+          venue: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          calendar_id: string
+          created_at?: string
+          event_date: string
+          id?: string
+          maps_url?: string | null
+          meeting_point?: string | null
+          note?: string | null
+          proposed_by?: string | null
+          status?: string
+          time_text?: string | null
+          title: string
+          venue?: string | null
+        }
+        Update: {
+          calendar_id?: string
+          created_at?: string
+          event_date?: string
+          id?: string
+          maps_url?: string | null
+          meeting_point?: string | null
+          note?: string | null
+          proposed_by?: string | null
+          status?: string
+          time_text?: string | null
+          title?: string
+          venue?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "calendar_events_calendar_id_fkey"
+            columns: ["calendar_id"]
+            isOneToOne: false
+            referencedRelation: "calendars"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "calendar_events_proposed_by_fkey"
+            columns: ["proposed_by"]
+            isOneToOne: false
+            referencedRelation: "guest_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      calendars: {
+        Row: {
+          created_at: string
+          id: string
+          is_public: boolean
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          name?: string
+        }
+        Relationships: []
+      }
+      event_attendance: {
+        Row: {
+          created_at: string
+          event_id: string
+          guest_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event_id: string
+          guest_id: string
+          status: string
+        }
+        Update: {
+          created_at?: string
+          event_id?: string
+          guest_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_attendance_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "calendar_events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_attendance_guest_id_fkey"
+            columns: ["guest_id"]
+            isOneToOne: false
+            referencedRelation: "guest_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       face_edits: {
         Row: {
           created_at: string
@@ -47,6 +167,68 @@ export type Database = {
           variant?: string
         }
         Relationships: []
+      }
+      guest_accounts: {
+        Row: {
+          active: boolean
+          can_propose: boolean
+          code_hash: string
+          created_at: string
+          id: string
+          join_mode: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          can_propose?: boolean
+          code_hash: string
+          created_at?: string
+          id?: string
+          join_mode?: string
+          name: string
+        }
+        Update: {
+          active?: boolean
+          can_propose?: boolean
+          code_hash?: string
+          created_at?: string
+          id?: string
+          join_mode?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      guest_calendar_access: {
+        Row: {
+          calendar_id: string
+          guest_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          calendar_id: string
+          guest_id: string
+        }
+        Update: {
+          calendar_id?: string
+          guest_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guest_calendar_access_calendar_id_fkey"
+            columns: ["calendar_id"]
+            isOneToOne: false
+            referencedRelation: "calendars"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "guest_calendar_access_guest_id_fkey"
+            columns: ["guest_id"]
+            isOneToOne: false
+            referencedRelation: "guest_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       room_artwork_publication: {
         Row: {

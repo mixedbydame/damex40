@@ -22,6 +22,13 @@
       "when": 1796354330027,
       "tag": "0002_atomic_face_publication",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798059220973,
+      "tag": "0003_shared_calendars_guest_access",
+      "breakpoints": true
     }
   ]
 }

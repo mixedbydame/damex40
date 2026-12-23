@@ -5,11 +5,12 @@ import { WAYPOINTS } from "@/lib/party";
 import { getAdminRsvps } from "@/lib/rsvp.functions";
 import { Button } from "@/components/ui/button";
 import { FaceRefinement } from "@/components/host/FaceRefinement";
-import { Camera, ClipboardList, Download } from "lucide-react";
+import { HostCalendars } from "@/components/host/HostCalendars";
+import { CalendarDays, Camera, ClipboardList, Download } from "lucide-react";
 
 export function AdminView() {
   const [code, setCode] = useState("");
-  const [tab, setTab] = useState<"rsvps" | "face">("rsvps");
+  const [tab, setTab] = useState<"rsvps" | "face" | "calendars">("rsvps");
   const load = useServerFn(getAdminRsvps);
   const m = useMutation({ mutationFn: load });
   const rows = m.data?.ok ? m.data.rows : null;
@@ -46,10 +47,11 @@ export function AdminView() {
         <>
           <div className="flex flex-wrap gap-2" aria-label="Host tools">
             <Button variant={tab === "rsvps" ? "secondary" : "outline"} aria-pressed={tab === "rsvps"} onClick={() => setTab("rsvps")}><ClipboardList className="size-4"/>RSVPs</Button>
+            <Button variant={tab === "calendars" ? "secondary" : "outline"} aria-pressed={tab === "calendars"} onClick={() => setTab("calendars")}><CalendarDays className="size-4"/>Calendars & guests</Button>
             <Button variant={tab === "face" ? "secondary" : "outline"} aria-pressed={tab === "face"} onClick={() => setTab("face")}><Camera className="size-4"/>Portrait studio</Button>
             <Button variant="ghost" className="ml-auto" asChild><a href={import.meta.env.BASE_URL}>View invitation</a></Button>
           </div>
-          {tab === "face" ? (import.meta.env.BASE_URL === "/damex40/" ? <p className="mt-6">Portrait edits are available on the Lovable-hosted invitation, not the GitHub Pages copy.</p> : <FaceRefinement passcode={code}/>) : <div className="mt-6">
+          {tab === "calendars" ? (import.meta.env.BASE_URL === "/damex40/" ? <p className="mt-6">Calendars and guests are managed on the Lovable-hosted site, not the GitHub Pages copy.</p> : <HostCalendars passcode={code}/>) : tab === "face" ? (import.meta.env.BASE_URL === "/damex40/" ? <p className="mt-6">Portrait edits are available on the Lovable-hosted invitation, not the GitHub Pages copy.</p> : <FaceRefinement passcode={code}/>) : <div className="mt-6">
           <div className="mb-4 flex flex-wrap gap-3">
             {WAYPOINTS.map((w) => (
               <div key={w.id} className="tactile bg-note-on px-3 py-2">

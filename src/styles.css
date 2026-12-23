@@ -215,6 +215,8 @@
 .calendar-glass .calendar-weekday { font-size:12px; font-weight:500; color:var(--calendar-glass-muted); }
 .calendar-glass .calendar-grid > button { font-size:18px; }
 .calendar-glass .calendar-day-detail header { border-color:var(--calendar-glass-line); }
+.calendar-glass .calendar-field { background:var(--calendar-event-fill); border-color:var(--calendar-glass-line); color:var(--calendar-glass-ink); }
+.portal-calendar-content { gap:14px; }
 .invitation-screen { overscroll-behavior:none; }
 .room-image { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; pointer-events:none; }
 .portal-close { position:absolute; right:max(16px,env(safe-area-inset-right)); top:max(16px,env(safe-area-inset-top)); z-index:2; background:var(--calendar-paper); border-radius:50%; }

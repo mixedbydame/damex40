@@ -5,7 +5,12 @@ import { X, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { IslandMap } from "./IslandMap";
 import { CalendarSchedule } from "./CalendarSchedule";
-import { currentCalendarMonth, invitationMonth, selectedCalendarEvent, shiftCalendarMonth } from "@/lib/beach-calendar";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { GuestCodeForm, ProposeForm, type ProposalInput } from "./GuestAccess";
+import { currentCalendarMonth, invitationMonth, shiftCalendarMonth } from "@/lib/beach-calendar";
+import { getSharedCalendar, proposeEvent, respondToEvent } from "@/lib/calendars.functions";
+import { STATIC_EVENTS, eventsOnDate, isoDate, normalizeInviteCode, type SharedEvent } from "@/lib/shared-calendar";
 import { PARTY, WAYPOINTS } from "@/lib/party";
 
 type Id = "calendar" | "castle" | "treasure";
@@ -15,8 +20,9 @@ const SPOTS: { id: Id; label: string }[] = [
   { id: "treasure", label: "Treasure map — the route" },
 ];
 const MotionButton = motion.create(Button);
+const CODE_KEY = "join-dame-invitation-code";
 
-function CalendarMonth({ value, small = false, illustrated = false, selectedDay, onSelect }: { value: { year: number; month: number }; small?: boolean; illustrated?: boolean; selectedDay?: number; onSelect?: (day: number) => void }) {
+function CalendarMonth({ events, value, small = false, illustrated = false, selectedDay, onSelect }: { events: SharedEvent[]; value: { year: number; month: number }; small?: boolean; illustrated?: boolean; selectedDay?: number; onSelect?: (day: number) => void }) {
   const month = invitationMonth(value.year, value.month);
   const monthName = new Date(value.year, value.month, 1).toLocaleDateString("en-US", { month: "long" });
   const label = `${monthName} ${value.year}`;
@@ -29,7 +35,7 @@ function CalendarMonth({ value, small = false, illustrated = false, selectedDay,
     {Array.from({ length: month.days }, (_, i) => {
       const index = month.firstWeekday + i;
       const x = 13 + index % 7 * 15.6, y = 57 + Math.floor(index / 7) * 17;
-      return <g key={i}>{selectedCalendarEvent(i + 1, value.year, value.month) && <ellipse cx={x} cy={y - 2.5} rx="6.8" ry="6.8" className="room-calendar-circle" />}<text x={x} y={y} textAnchor="middle" className="room-calendar-day">{i + 1}</text></g>;
+      return <g key={i}>{eventsOnDate(events, value.year, value.month, i + 1).length > 0 && <ellipse cx={x} cy={y - 2.5} rx="6.8" ry="6.8" className="room-calendar-circle" />}<text x={x} y={y} textAnchor="middle" className="room-calendar-day">{i + 1}</text></g>;
     })}
     </g>
   </svg>;
@@ -40,7 +46,7 @@ function CalendarMonth({ value, small = false, illustrated = false, selectedDay,
       {Array.from({length: month.firstWeekday}, (_, i) => <span key={`empty-${i}`} />)}
       {Array.from({length: month.days}, (_, i) => {
         const day = i + 1;
-        const event = selectedCalendarEvent(day, value.year, value.month);
+        const event = eventsOnDate(events, value.year, value.month, day)[0];
         if (!small && onSelect) return <Button key={day} variant="ghost" className={`aspect-square h-auto w-full rounded-full p-0 text-inherit ${event ? "calendar-event" : ""} ${day === selectedDay ? "ring-2 ring-primary ring-offset-2 ring-offset-card" : ""}`} aria-label={`${monthName} ${day}, ${value.year}${event ? ` — ${event.title}` : ""}`} aria-pressed={day === selectedDay} onClick={() => onSelect(day)}>{day}</Button>;
         return <span key={day} className={event ? "calendar-event" : ""}>{day}</span>;
       })}
@@ -66,11 +72,45 @@ export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" })
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
   const [visitorMonth, setVisitorMonth] = useState<{ year: number; month: number } | null>(null);
   const [displayedMonth, setDisplayedMonth] = useState<{ year: number; month: number } | null>(null);
+  const [view, setView] = useState<"month" | "code" | "propose">("month");
+  const [code, setCode] = useState<string | null>(null);
+  const [proposalSent, setProposalSent] = useState(false);
   useEffect(() => {
     const current = currentCalendarMonth(new Date());
     setVisitorMonth(current);
     setDisplayedMonth(current);
+    setCode(localStorage.getItem(CODE_KEY));
   }, []);
+  const queryClient = useQueryClient();
+  const loadCalendar = useServerFn(getSharedCalendar);
+  const respondFn = useServerFn(respondToEvent);
+  const proposeFn = useServerFn(proposeEvent);
+  const shared = useQuery({ queryKey: ["shared-calendar", code], queryFn: () => loadCalendar({ data: { code } }), retry: false, staleTime: 30_000 });
+  // Without a reachable server (the static copy) the built-in events still show.
+  const events = shared.data?.events ?? STATIC_EVENTS;
+  const guest = shared.data?.guest ?? null;
+  const signOut = () => { localStorage.removeItem(CODE_KEY); setCode(null); };
+  useEffect(() => { if (shared.data?.codeRejected) signOut(); }, [shared.data?.codeRejected]);
+  const redeem = useMutation({
+    mutationFn: (input: string) => loadCalendar({ data: { code: normalizeInviteCode(input) } }),
+    onSuccess: (result, input) => {
+      if (!result.guest) return;
+      const saved = normalizeInviteCode(input);
+      localStorage.setItem(CODE_KEY, saved);
+      queryClient.setQueryData(["shared-calendar", saved], result);
+      setCode(saved);
+      setView("month");
+    },
+  });
+  const respond = useMutation({
+    mutationFn: ({ event, going }: { event: SharedEvent; going: boolean }) => respondFn({ data: { code: code ?? "", eventId: event.id ?? "", going } }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["shared-calendar"] }),
+  });
+  const propose = useMutation({
+    mutationFn: (input: ProposalInput) => proposeFn({ data: { code: code ?? "", event: { ...input, meetingPoint: "", mapsUrl: "" } } }),
+    onSuccess: (result) => { if (result.ok) { setProposalSent(true); void queryClient.invalidateQueries({ queryKey: ["shared-calendar"] }); } },
+  });
+  const failure = (m: { isError: boolean; data?: { ok: boolean; message?: string } | undefined }) => m.isError ? "Something went wrong. Please try again." : m.data && !m.data.ok ? m.data.message ?? null : null;
   const countdown = useCountdown();
   const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -82,6 +122,8 @@ export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" })
       setVisitorMonth(current);
       setDisplayedMonth(current);
       setSelectedDay(null);
+      setView("month");
+      void shared.refetch();
     }
     setOpen(id);
   };
@@ -92,14 +134,14 @@ export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" })
     const k = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(null);
       if (e.key !== "Tab") return;
-      const items = dialogRef.current?.querySelectorAll<HTMLElement>("button, a[href]");
+      const items = dialogRef.current?.querySelectorAll<HTMLElement>("button:not(:disabled), a[href], input");
       const first = items?.[0], last = items?.[items.length - 1];
       if (e.shiftKey && document.activeElement === first && last) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last && first) { e.preventDefault(); first.focus(); }
     };
     window.addEventListener("keydown", k);
     return () => { clearTimeout(focusTimer); window.removeEventListener("keydown", k); };
-  }, [open, selectedDay]);
+  }, [open, selectedDay, view]);
 
   return (
     <MotionConfig reducedMotion="user"><LayoutGroup>
@@ -113,7 +155,7 @@ export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" })
           onClick={(e) => show("calendar", e.currentTarget)}
           className="beach-calendar absolute block overflow-hidden rounded-none p-0 text-left text-ink"
         >
-          {visitorMonth && <CalendarMonth value={visitorMonth} small illustrated={scene === "room"} />}
+          {visitorMonth && <CalendarMonth events={events} value={visitorMonth} small illustrated={scene === "room"} />}
         </MotionButton>
       )}
 
@@ -147,15 +189,24 @@ export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" })
             <Button type="button" variant="ghost" size="icon" aria-label="Close" title="Close" className="portal-close" onClick={() => setOpen(null)}><X /></Button>
             {open === "calendar" && displayedMonth && (
               <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: .2}} className="portal-calendar-content">
-                {selectedDay === null ? <>
+                {view === "code" ? <GuestCodeForm busy={redeem.isPending} error={redeem.isError ? "Could not check the code. Please try again." : redeem.data && !redeem.data.guest ? "That code didn't match. Check it with Dame." : null} onSubmit={(input) => redeem.mutate(input)} onBack={() => setView("month")} />
+                : view === "propose" && guest ? <ProposeForm defaultDate={isoDate(displayedMonth.year, displayedMonth.month, selectedDay ?? 1)} busy={propose.isPending} error={failure(propose)} sent={proposalSent} onSubmit={(input) => propose.mutate(input)} onBack={() => setView("month")} />
+                : selectedDay === null ? <>
                   <header><p className="font-mono text-sm uppercase">Life, shared · Join Dame</p><h2 className="mt-2 text-3xl font-bold" aria-live="polite">{new Date(displayedMonth.year, displayedMonth.month, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" })}</h2><p className="mt-2 text-sm text-muted-foreground">Family and friends, join me for the moments you can. Browse ahead and choose a date to see what's planned.</p></header>
                   <nav aria-label="Calendar months" className="flex shrink-0 items-center justify-between gap-2">
                     <Button variant="ghost" size="icon" aria-label="Previous month" onClick={() => setDisplayedMonth(shiftCalendarMonth(displayedMonth, -1))}><ChevronLeft /></Button>
                     <Button variant="ghost" onClick={() => setDisplayedMonth(currentCalendarMonth(new Date()))}>Current month</Button>
                     <Button variant="ghost" size="icon" aria-label="Next month" onClick={() => setDisplayedMonth(shiftCalendarMonth(displayedMonth, 1))}><ChevronRight /></Button>
                   </nav>
-                  <CalendarMonth value={displayedMonth} onSelect={setSelectedDay} />
-                </> : <CalendarSchedule selectedDay={selectedDay} year={displayedMonth.year} month={displayedMonth.month} onBack={() => setSelectedDay(null)} />}
+                  <div className="flex shrink-0 flex-wrap items-center justify-center gap-2 text-sm" aria-label="Guest access">
+                    {guest ? <>
+                      <span className="font-bold">Hi, {guest.name}{guest.calendars.length > 0 && <span className="font-normal text-muted-foreground"> · {guest.calendars.join(", ")}</span>}</span>
+                      {guest.canPropose && <Button variant="outline" size="sm" onClick={() => { setProposalSent(false); propose.reset(); setView("propose"); }}>Invite Dame</Button>}
+                      <Button variant="ghost" size="sm" onClick={signOut}>Sign out</Button>
+                    </> : <Button variant="outline" size="sm" onClick={() => { redeem.reset(); setView("code"); }}>I have an invitation code</Button>}
+                  </div>
+                  <CalendarMonth events={events} value={displayedMonth} onSelect={(day) => { respond.reset(); setSelectedDay(day); }} />
+                </> : <CalendarSchedule key={selectedDay} events={eventsOnDate(events, displayedMonth.year, displayedMonth.month, selectedDay)} dateLabel={new Date(displayedMonth.year, displayedMonth.month, selectedDay).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })} guest={guest} busy={respond.isPending} error={failure(respond)} onBack={() => setSelectedDay(null)} onRespond={(event, going) => respond.mutate({ event, going })} onNeedCode={() => { redeem.reset(); setView("code"); }} />}
               </motion.div>
             )}
             {open === "castle" && (
