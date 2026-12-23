@@ -48,7 +48,7 @@ function Layer({ src, style, origin, layerRef, shadowRef, shadow }: {
 }
 
 export function RoomBase() {
-  return <img src={base.url} alt="Illustration of Dame relaxing on a sofa by a tall window, planning his 40th birthday expedition" fetchPriority="high" className="relative h-full w-full object-cover" />;
+  return <img src={base.url} alt="" fetchPriority="high" className="relative h-full w-full object-cover" />;
 }
 
 export function RoomLife() {

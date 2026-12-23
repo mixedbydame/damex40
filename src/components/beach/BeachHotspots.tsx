@@ -27,7 +27,7 @@ function CalendarMonth({ small = false, illustrated = false, selectedDay, onSele
     {Array.from({ length: month.days }, (_, i) => {
       const index = month.firstWeekday + i;
       const x = 13 + index % 7 * 15.6, y = 57 + Math.floor(index / 7) * 17;
-      return <g key={i}>{i + 1 === month.selectedDay && <ellipse cx={x} cy={y - 2.5} rx="6.8" ry="6.8" className="room-calendar-circle" />}<text x={x} y={y} textAnchor="middle" className="room-calendar-day">{i + 1}</text></g>;
+      return <g key={i}>{CELEBRATION_DAYS.some(event => event.day === i + 1) && <ellipse cx={x} cy={y - 2.5} rx="6.8" ry="6.8" className="room-calendar-circle" />}<text x={x} y={y} textAnchor="middle" className="room-calendar-day">{i + 1}</text></g>;
     })}
     </g>
   </svg>;
@@ -39,8 +39,8 @@ function CalendarMonth({ small = false, illustrated = false, selectedDay, onSele
       {Array.from({length: month.days}, (_, i) => {
         const day = i + 1;
         const event = CELEBRATION_DAYS.find(event => event.day === day);
-        if (!small && event && onSelect) return <Button key={day} variant="ghost" className={`aspect-square h-auto w-full rounded-full p-0 text-inherit ${day === month.selectedDay ? "calendar-birthday" : "bg-note-off font-bold"} ${day === selectedDay ? "ring-2 ring-primary ring-offset-2 ring-offset-card" : ""}`} aria-label={`January ${day} — ${event.title}`} aria-pressed={day === selectedDay} onClick={() => onSelect(day)}>{day}</Button>;
-        return <span key={day} className={day === month.selectedDay ? "calendar-birthday" : ""}>{day}</span>;
+        if (!small && event && onSelect) return <Button key={day} variant="ghost" className={`aspect-square h-auto w-full rounded-full p-0 text-inherit calendar-event ${day === selectedDay ? "ring-2 ring-primary ring-offset-2 ring-offset-card" : ""}`} aria-label={`January ${day} — ${event.title}`} aria-pressed={day === selectedDay} onClick={() => onSelect(day)}>{day}</Button>;
+        return <span key={day} className={event ? "calendar-event" : ""}>{day}</span>;
       })}
     </div>
   </div>;
@@ -134,7 +134,7 @@ export function BeachHotspots({ scene = "beach" }: { scene?: "beach" | "room" })
             {open === "calendar" && (
               <motion.div initial={{opacity: 0}} animate={{opacity: 1}} transition={{delay: .2}} className="portal-calendar-content">
                 {selectedDay === null ? <>
-                  <header><p className="font-mono text-sm uppercase">Dame's 40th</p><h2 className="mt-2 text-3xl font-bold">January 2028</h2></header>
+                  <header><p className="font-mono text-sm uppercase">Life, shared · Join Dame</p><h2 className="mt-2 text-3xl font-bold">January 2028</h2><p className="mt-2 text-sm text-muted-foreground">Family and friends, join me for the moments you can. Choose a date to see what's planned.</p></header>
                   <CalendarMonth onSelect={setSelectedDay} />
                 </> : <CalendarSchedule selectedDay={selectedDay} onBack={() => setSelectedDay(null)} />}
               </motion.div>

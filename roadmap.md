@@ -1,3 +1,4 @@
+- [x] Reframe the invitation around shared life events, remove 40th branding, and highlight scheduled dates equally.
 - [x] Replace uploaded audio with the requested Spotify playlist and verify the player.
 - [x] Explain Spotify Liked Songs privacy and public playlist playback limitations.
 - [x] Redraw all room views without speaker, with casually placed sandals and matching calendar paper.

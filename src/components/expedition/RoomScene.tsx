@@ -32,7 +32,7 @@ export function RoomScene({ onGo, onRsvp }: { onGo: (id: "itinerary" | "map" | "
     { id: "balloons", label: "Balloons — crew stats", x: 85, y: 37, w: 14, h: 21, action: () => onGo("stats") },
     { id: "castle", label: "Sandcastle — countdown", x: 81, y: 66, w: 18, h: 17, action: () => setNote(countdown || "Counting down…") },
     { id: "treasure", label: "Treasure map — open the route", x: 10, y: 77, w: 34, h: 16, action: () => onGo("map") },
-    { id: "compass", label: "Compass", x: 44, y: 81, w: 8, h: 9, action: () => setNote("Bearing set: due north to Dame's 40th.") },
+    { id: "compass", label: "Compass", x: 44, y: 81, w: 8, h: 9, action: () => setNote("Bearing set: toward the next adventure together.") },
   ];
 
   return (

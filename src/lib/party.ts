@@ -17,8 +17,7 @@ export type Waypoint = {
 
 export const PARTY = {
   honoree: "Dame",
-  age: 40,
-  title: "Dame's 40th Expedition",
+  title: "Join Dame — Life, shared",
   dateLabel: "Saturday, January 29, 2028",
   year: 2028,
   month: 0, // January

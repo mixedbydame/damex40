@@ -31,7 +31,7 @@ export function AdminView() {
   };
   return (
     <main className="mx-auto max-w-5xl p-4 sm:p-8">
-      <h1 className="mb-4 text-2xl font-bold">Dame’s 40th · Host</h1>
+      <h1 className="mb-4 text-2xl font-bold">Join Dame · Host</h1>
       {!rows ? (
         <form className="tactile grid max-w-sm gap-3 bg-card p-4" onSubmit={(e) => { e.preventDefault(); m.mutate({ data: { passcode: code } }); }}>
           <label className="grid gap-1 text-sm font-bold">

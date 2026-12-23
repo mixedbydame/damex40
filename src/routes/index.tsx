@@ -19,10 +19,10 @@ export const Route = createFileRoute("/")({
     s["admin"] === true || s["admin"] === "true" ? { admin: true } : {},
   head: () => ({
     meta: [
-      { title: "Dame's Brooklyn Room — Dame's 40th" },
-      { name: "description", content: "Dame's illustrated Brooklyn apartment and invitation to his 40th birthday on Saturday, January 29, 2028." },
-      { property: "og:title", content: "Dame's Brooklyn Room — Dame's 40th" },
-      { property: "og:description", content: "Step inside Dame's Brooklyn room for his January 29, 2028 birthday invitation." },
+      { title: "Join Dame — Life, shared" },
+      { name: "description", content: "A place for family and friends to join Dame in life's moments — gatherings, adventures, celebrations, and whatever comes next." },
+      { property: "og:title", content: "Join Dame — Life, shared" },
+      { property: "og:description", content: "Step inside, explore the calendar, and join Dame for the moments you'd like to share." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -35,7 +35,7 @@ function Index() {
   if (admin) return <AdminView />;
 
   return (
-    <main aria-label="Dame's 40th birthday invitation" className="invitation-screen fixed inset-0 h-dvh w-full overflow-hidden bg-background">
+    <main aria-label="Join Dame — life events for family and friends" className="invitation-screen fixed inset-0 h-dvh w-full overflow-hidden bg-background">
       <div className="brooklyn-artwork">
         <picture>
           <source media="(max-aspect-ratio: 13/20)" srcSet={roomArtwork.phone} />

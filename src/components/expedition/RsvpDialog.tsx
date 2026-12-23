@@ -20,7 +20,7 @@ function BoardingPass({ pass }: { pass: Pass }) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "dame-40th-expedition.ics";
+    a.download = "join-dame-events.ics";
     a.click();
     URL.revokeObjectURL(url);
   };
